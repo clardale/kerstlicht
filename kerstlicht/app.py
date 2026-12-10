@@ -56,6 +56,26 @@ SOORTEN: dict[str, tuple[str, int, str]] = {
         10,
         "Een lamp die sterretjes of sneeuw op de gevel projecteert: 5 tot 15 watt.",
     ),
+    "kerstdorp": (
+        "Verlicht kerstdorp (10 huisjes met led)",
+        8,
+        "Elk huisje met een ledlampje zit rond 0,5 tot 1 watt; een dorp van tien huisjes samen 5 tot 10 watt, plus soms een trafo die zelf ook iets trekt.",
+    ),
+    "ijspegels": (
+        "IJspegelverlichting aan de dakrand (led, 10 meter)",
+        12,
+        "Een ijspegelsnoer van 10 meter met led zit op 8 tot 15 watt. Veel lampjes, maar alles led.",
+    ),
+    "raamster": (
+        "Verlichte kerstster of raamdecoratie (led)",
+        3,
+        "Een lichtgevende kerstster of figuurtje voor het raam: 2 tot 5 watt per stuk.",
+    ),
+    "lichtnet": (
+        "Lichtnet over struik of heg (led, 3 bij 2 meter)",
+        10,
+        "Een net van led-lampjes over een struik: 8 tot 15 watt, en het brandt vaak de hele avond.",
+    ),
 }
 
 # slug -> (titel, kop, beschrijving, soort of "" voor het hele huis, uitleg)
@@ -115,6 +135,34 @@ PAGINAS: dict[str, tuple[str, str, str, str, str]] = {
         "Een lamp die sterretjes of sneeuw op je gevel projecteert gebruikt weinig stroom. Reken uit hoeveel per kerst.",
         "projector",
         "Een projector van 10 watt die 6 uur per dag brandt kost ongeveer 2 cent per dag. Veel minder dan een opblaasfiguur.",
+    ),
+    "kerstdorp": (
+        "Wat kost een verlicht kerstdorp aan stroom? Per dag en per kerst",
+        "Wat kost een verlicht kerstdorp aan stroom?",
+        "Een kerstdorp met verlichte huisjes en treintje gebruikt weinig stroom, maar staat vaak wekenlang aan. Reken uit wat het kost per kerst.",
+        "kerstdorp",
+        "Tien ledhuisjes samen zitten rond de 8 watt. Brandt het dorp 10 uur per dag, dan is dat per kerst nog geen twee euro; de trafo kan iets bijtellen.",
+    ),
+    "ijspegels": (
+        "Wat kost ijspegelverlichting aan stroom? Dakrand per dag en per kerst",
+        "Wat kost ijspegelverlichting aan de dakrand?",
+        "IJspegelverlichting hangt vaak langs de hele dakrand en brandt de hele avond. Reken uit wat 10 meter led kost per dag en per kerst.",
+        "ijspegels",
+        "Een ijspegelsnoer van 10 meter met led zit rond 12 watt. Buiten brandt het vaak vanaf vier uur, dus vul de echte uren in.",
+    ),
+    "raamster": (
+        "Wat kost een verlichte kerstster in het raam aan stroom?",
+        "Wat kost een verlichte kerstster of raamdecoratie?",
+        "Een lichtgevende kerstster of ledfiguurtje voor het raam kost per stuk bijna niets. Reken uit wat jouw raam kost per kerst.",
+        "raamster",
+        "Een ster van 3 watt die 6 uur per dag brandt kost ongeveer een halve cent per dag. Pas aantal en uren aan voor je eigen raam.",
+    ),
+    "lichtnet": (
+        "Wat kost een lichtnet over de struik aan stroom? Led, per kerst",
+        "Wat kost een lichtnet over een struik of heg?",
+        "Een led-lichtnet over struik of heg brandt buiten vaak de hele avond. Reken uit wat het per dag en per kerst kost.",
+        "lichtnet",
+        "Een net van 3 bij 2 meter zit rond 10 watt. Het is led, dus vooral de uren tellen; een timer die om 22 uur uitzet scheelt veel.",
     ),
     "led-of-gloeilamp": (
         "Kerstverlichting: led of gloeilampjes, wat scheelt het in euro's?",
