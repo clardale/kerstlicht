@@ -34,3 +34,5 @@ Tam plafond: één rekenhulp "wat kost kerstverlichting" met een invulveld; een 
 Hefboom: één pagina per soort verlichting en per situatie (ledsnoer, lichtgordijn, buitenverlichting, kerstboom, opblaasfiguur, hele huis), elk met een eigen antwoord in euro's, een deelbare uitkomst en een agenda-herinnering om de lampjes op de timer te zetten; zo vangt de site de vele losse zoekvragen van december in plaats van één.
 Harde regel: geen mail buiten besluit 0005, geen account op Peters naam, geen kosten, geen geheimen; de stroomprijs is een duidelijk benoemde aanname die de bezoeker zelf aanpast.
 Bewijs: 17 december `echte-bezoekers --alle` voor kerstlicht.clardale.com, en de verwijzer-hosts in de Caddy-log na de mails van deze week.
+
+De repo is openbaar sinds 10 december 2026: de Actions-minuten voor privé-repo's van de organisatie waren op, en de code bevat geen geheimen.
