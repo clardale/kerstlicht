@@ -1,7 +1,42 @@
+import html
+
 from fastapi.testclient import TestClient
 
-from kerstlicht.app import maak_app
+from kerstlicht.app import INDEXNOW_SLEUTEL, PAGINAS, SOORTEN, UMAMI, maak_app
+
+klant = TestClient(maak_app())
 
 
 def test_gezond():
-    assert TestClient(maak_app()).get("/gezond").text == "ok"
+    assert klant.get("/gezond").text == "ok"
+
+
+def test_elke_pagina_heeft_titel_meetcode_en_geen_open_plaatshouders():
+    for slug, (titel, kop, *_rest) in PAGINAS.items():
+        r = klant.get(f"/{slug}")
+        assert r.status_code == 200, slug
+        assert f"<title>{html.escape(titel)}</title>" in r.text
+        assert html.escape(kop) in r.text
+        assert UMAMI in r.text
+        assert "@" not in r.text.replace("@media", ""), slug
+
+
+def test_onbekende_pagina_is_404():
+    assert klant.get("/bestaat-niet").status_code == 404
+
+
+def test_soorten_js_bevat_elke_soort():
+    js = klant.get("/soorten.js").text
+    for sleutel, (_, watt, _) in SOORTEN.items():
+        assert f'"{sleutel}"' in js and f'"watt":{watt}' in js
+
+
+def test_sitemap_robots_indexnow_en_agenda():
+    sitemap = klant.get("/sitemap.xml").text
+    for slug in PAGINAS:
+        assert f"https://kerstlicht.clardale.com/{slug}</loc>" in sitemap
+    assert "Sitemap:" in klant.get("/robots.txt").text
+    assert klant.get(f"/{INDEXNOW_SLEUTEL}.txt").text.strip() == INDEXNOW_SLEUTEL
+    ics = klant.get("/kerstlicht.ics")
+    assert ics.headers["content-type"].startswith("text/calendar")
+    assert ics.text.count("BEGIN:VEVENT") == 2

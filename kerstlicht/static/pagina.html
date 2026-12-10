@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@TITEL@</title>
+<meta name="description" content="@BESCHRIJVING@">
+<link rel="canonical" href="@CANONIEK@">
+<meta property="og:title" content="@TITEL@">
+<meta property="og:description" content="@BESCHRIJVING@">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#14301f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314301f'/%3E%3Ccircle cx='10' cy='16' r='3' fill='%23ffd166'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23ef476f'/%3E%3Ccircle cx='22' cy='16' r='3' fill='%2306d6a0'/%3E%3C/svg%3E">
+<style>
+:root{--bos:#14301f;--rood:#b3262f;--goud:#ffd166;--inkt:#1f2a24;--zacht:#5b6a61;--rand:#d9e2db;--vlak:#fff;--bg:#f3f7f4}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--inkt);background:var(--bg)}
+header{background:var(--bos);color:#fff;padding:14px 18px;font-weight:700;font-size:1.15rem}
+header a{color:#fff;text-decoration:none}
+header i{font-style:normal;color:var(--goud)}
+main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.65rem;line-height:1.2;margin:.2em 0 .3em}
+h2{font-size:1.2rem;margin:1.6em 0 .4em}
+p{margin:.5em 0}
+.lead{color:var(--zacht)}
+label{display:block;font-weight:600;margin:1em 0 .3em}
+input{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--rand);border-radius:10px;background:#fff;color:var(--inkt)}
+input:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--goud);outline-offset:1px}
+.drie{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.rij{background:var(--vlak);border:1.5px solid var(--rand);border-radius:12px;padding:10px 12px;margin:.6em 0}
+.rij b{display:block;font-size:.97rem}
+.rij .sub{display:block;font-size:.85rem;color:var(--zacht);margin-bottom:4px}
+.rij .twee{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rij label{font-weight:500;font-size:.85rem;margin:.3em 0 .1em}
+button,.knop{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 18px;background:var(--rood);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+.stil{background:#fff;color:var(--bos);border:1.5px solid var(--bos)}
+.groot{background:var(--bos);color:#fff;border-radius:14px;padding:14px 16px;margin:1.2em 0;text-align:center}
+.groot b{display:block;font-size:2.6rem;line-height:1.1;color:var(--goud)}
+.kaart{background:var(--vlak);border:1.5px solid var(--rand);border-radius:14px;padding:6px 16px;margin:1em 0}
+table{width:100%;border-collapse:collapse}
+td{padding:9px 0;border-top:1px solid var(--rand);vertical-align:top}
+tr:first-child td{border-top:0}
+td:last-child{text-align:right;font-weight:700;white-space:nowrap;padding-left:12px}
+.acties{display:flex;gap:10px;flex-wrap:wrap;margin:.8em 0}
+.klein{font-size:.9rem;color:var(--zacht)}
+ul.links{padding-left:1.1em}
+footer{max-width:640px;margin:0 auto;padding:0 16px 40px;color:var(--zacht);font-size:.88rem}
+@media (min-width:700px){h1{font-size:2rem}}
+</style>
+<script defer src="/m/script.js" data-website-id="@UMAMI@" data-host-url="https://kerstlicht.clardale.com/m" data-domains="kerstlicht.clardale.com" data-exclude-hash="true" data-exclude-search="false"></script>
+</head>
+<body>
+<header><a href="/">Kerst<i>licht</i></a></header>
+<main>
+<h1>@KOP@</h1>
+<p class="lead">@BESCHRIJVING@</p>
+<div class="groot" aria-live="polite"><span id="kop">Totaal voor de hele periode</span><b id="totaal">€ 0,00</b><span id="sub"></span></div>
+<form id="formulier" onsubmit="return false">
+<div id="rijen"></div>
+<div class="drie">
+<div><label for="uren">Uur per dag</label><input id="uren" type="number" min="0" max="24" step="0.5" inputmode="decimal" value="6"></div>
+<div><label for="dagen">Aantal dagen</label><input id="dagen" type="number" min="1" max="366" inputmode="numeric" value="30"></div>
+<div><label for="prijs">Euro per kWh</label><input id="prijs" type="number" min="0" max="3" step="0.01" inputmode="decimal" value="0.30"></div>
+</div>
+</form>
+<p class="klein">@UITLEG@ De stroomprijs van 30 cent per kWh is een aanname (een gangbaar tarief inclusief btw): pas hem aan naar je eigen contract.</p>
+<div class="kaart"><table id="tabel"></table></div>
+<p id="tip" class="klein"></p>
+<div class="acties">
+<button id="deel" type="button">Deel deze berekening</button>
+<a class="knop stil" href="/kerstlicht.ics">Zet herinneringen in je agenda</a>
+</div>
+<h2>Meer rekenhulpen</h2>
+<ul class="links">@ANDERE@</ul>
+</main>
+<footer>Kerstlicht is een gratis rekenhulp van Clardale, gemaakt en onderhouden door AI. De wattages zijn richtwaarden: het getal op je eigen verpakking gaat voor. Er wordt niets opgeslagen.</footer>
+<script src="/soorten.js"></script>
+<script>
+(function () {
+  var ALLEEN = "@SOORT@";
+  var S = window.SOORTEN;
+  var rijen = document.getElementById("rijen");
+  var q = new URLSearchParams(location.search);
+  var VERGELIJK = ALLEEN === "vergelijk";
+  var zichtbaar = ALLEEN === "" ? Object.keys(S) : VERGELIJK ? ["oude-kerstverlichting", "ledsnoer"] : [ALLEEN];
+  var standaard = { ledsnoer: 2, lichtgordijn: 1, kerstboom: 1 };
+  function eur(x) { return "€ " + x.toFixed(2).replace(".", ","); }
+  function num(v, d) { var x = parseFloat(String(v).replace(",", ".")); return isFinite(x) && x >= 0 ? x : d; }
+  zichtbaar.forEach(function (k) {
+    var s = S[k], a = ALLEEN === "" ? (standaard[k] || 0) : 1;
+    var div = document.createElement("div");
+    div.className = "rij";
+    div.innerHTML = '<b></b><span class="sub"></span><div class="twee"><div><label>Aantal</label><input type="number" min="0" max="999" inputmode="numeric" data-k="' + k + '" data-w="a"></div><div><label>Watt per stuk</label><input type="number" min="0" max="5000" inputmode="decimal" data-k="' + k + '" data-w="w"></div></div>';
+    div.querySelector("b").textContent = s.naam;
+    div.querySelector(".sub").textContent = s.uitleg;
+    var ins = div.querySelectorAll("input");
+    ins[0].value = q.has("a_" + k) ? q.get("a_" + k) : a;
+    ins[1].value = q.has("w_" + k) ? q.get("w_" + k) : s.watt;
+    rijen.appendChild(div);
+  });
+  ["uren", "dagen", "prijs"].forEach(function (id) { if (q.has(id)) document.getElementById(id).value = q.get(id); });
+  function stand() {
+    var u = num(document.getElementById("uren").value, 0), d = num(document.getElementById("dagen").value, 0), p = num(document.getElementById("prijs").value, 0);
+    var regels = [], totW = 0, kosten = {};
+    zichtbaar.forEach(function (k) {
+      var a = num(rijen.querySelector('[data-k="' + k + '"][data-w="a"]').value, 0), w = num(rijen.querySelector('[data-k="' + k + '"][data-w="w"]').value, 0);
+      var watt = a * w;
+      totW += watt;
+      kosten[k] = watt / 1000 * u * p;
+      if (a > 0) regels.push([S[k].naam + " (" + a + " × " + w + " W)", watt / 1000 * u * d * p]);
+    });
+    var dag = totW / 1000 * u * p, tot = dag * d, kwh = totW / 1000 * u * d;
+    var tabel = document.getElementById("tabel");
+    tabel.innerHTML = "";
+    regels.forEach(function (r) {
+      var tr = tabel.insertRow(); tr.insertCell().textContent = r[0]; tr.insertCell().textContent = eur(r[1]);
+    });
+    [["Per dag", eur(dag)], ["Per week", eur(dag * 7)], ["Verbruik in totaal", kwh.toFixed(1).replace(".", ",") + " kWh"]].forEach(function (r) {
+      var tr = tabel.insertRow(); tr.insertCell().textContent = r[0]; tr.insertCell().textContent = r[1];
+    });
+    if (VERGELIJK) {
+      var oud = kosten["oude-kerstverlichting"] * d, nieuw = kosten["ledsnoer"] * d;
+      document.getElementById("kop").textContent = "Led bespaart per kerst";
+      document.getElementById("totaal").textContent = eur(Math.max(0, oud - nieuw));
+      document.getElementById("sub").textContent = "oud " + eur(oud) + " tegen led " + eur(nieuw);
+    } else {
+      document.getElementById("totaal").textContent = eur(tot);
+      document.getElementById("sub").textContent = d + " dagen, " + String(u).replace(".", ",") + " uur per dag";
+    }
+    var tip = "";
+    if (u > 6 && totW > 0) tip = "Met een timer van 6 uur in plaats van " + String(u).replace(".", ",") + " uur betaal je " + eur(totW / 1000 * 6 * d * p) + ".";
+    else if (totW === 0) tip = "Vul bij minstens één soort een aantal in.";
+    document.getElementById("tip").textContent = tip;
+  }
+  function deelLink() {
+    var p = new URLSearchParams();
+    zichtbaar.forEach(function (k) {
+      p.set("a_" + k, rijen.querySelector('[data-k="' + k + '"][data-w="a"]').value);
+      p.set("w_" + k, rijen.querySelector('[data-k="' + k + '"][data-w="w"]').value);
+    });
+    ["uren", "dagen", "prijs"].forEach(function (id) { p.set(id, document.getElementById(id).value); });
+    return location.origin + location.pathname + "?" + p.toString();
+  }
+  document.getElementById("formulier").addEventListener("input", stand);
+  document.getElementById("deel").addEventListener("click", function () {
+    var tekst = "Zo duur is mijn kerstverlichting: " + document.getElementById("totaal").textContent;
+    var url = deelLink();
+    if (navigator.share) { navigator.share({ title: "Kerstlicht", text: tekst, url: url }).catch(function () {}); }
+    else if (navigator.clipboard) { navigator.clipboard.writeText(url).then(function () { document.getElementById("deel").textContent = "Link gekopieerd"; }); }
+    else { prompt("Kopieer de link", url); }
+  });
+  stand();
+})();
+</script>
+</body>
+</html>

@@ -1,9 +1,169 @@
-"""De server van kerstlicht: begin hier. `/gezond` is voor de healthcheck van de container."""
+"""De server van kerstlicht: een rekenhulp per soort kerstverlichting. Alles rekent in de browser; `/gezond` is voor de healthcheck."""
 
 from __future__ import annotations
 
-from fastapi import FastAPI
-from fastapi.responses import PlainTextResponse
+from html import escape as html_escape
+from pathlib import Path
+from xml.sax.saxutils import escape
+
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import PlainTextResponse, Response
+
+ADRES = "https://kerstlicht.clardale.com"
+STATISCH = Path(__file__).parent / "static"
+UMAMI = "0966d553-9015-4c70-9e80-5f873367a3d9"
+# IndexNow: de sleutel is publiek; de zoekmachine haalt `/<sleutel>.txt` op om de host te bewijzen.
+INDEXNOW_SLEUTEL = "7a3dc5c9da66c74b562d48a9216734ff"
+# Aanname, niet gemeten: een gangbare consumentenprijs inclusief btw. De bezoeker past hem zelf aan.
+STANDAARD_PRIJS = 0.30
+
+
+# sleutel -> (naam, typisch vermogen in watt per stuk, uitleg). Waarden zijn gangbare richtwaarden op de verpakking;
+# de bezoeker leest het echte wattage af en past het aan.
+SOORTEN: dict[str, tuple[str, int, str]] = {
+    "ledsnoer": (
+        "LED-lichtsnoer (50 tot 100 lampjes)",
+        5,
+        "Een gewoon led-snoer voor binnen of buiten gebruikt 3 tot 8 watt.",
+    ),
+    "oude-kerstverlichting": (
+        "Oud snoer met gloeilampjes (100 lampjes)",
+        40,
+        "Een snoer met kleine gloeilampjes trekt ongeveer 40 watt, acht keer zoveel als led.",
+    ),
+    "lichtgordijn": (
+        "LED-lichtgordijn (3 bij 3 meter)",
+        15,
+        "Een lichtgordijn met 300 tot 400 ledjes zit rond de 10 tot 20 watt.",
+    ),
+    "kerstboom": (
+        "Kerstboomverlichting (led, 200 lampjes)",
+        8,
+        "De verlichting van een kerstboom met ledlampjes: 5 tot 10 watt.",
+    ),
+    "opblaasfiguur": (
+        "Opblaasbare kerstman of sneeuwpop buiten",
+        70,
+        "Het zit niet in de lampjes maar in de ventilator, die de hele tijd blaast: 50 tot 100 watt.",
+    ),
+    "buitenverlichting": (
+        "Buitenverlichting aan het huis (led, 20 meter)",
+        20,
+        "Een lichtslang of snoer langs dak en raam: 10 tot 30 watt, per meter 0,5 tot 1,5 watt.",
+    ),
+    "projector": (
+        "Kerstprojector of laserlamp in de tuin",
+        10,
+        "Een lamp die sterretjes of sneeuw op de gevel projecteert: 5 tot 15 watt.",
+    ),
+}
+
+# slug -> (titel, kop, beschrijving, soort of "" voor het hele huis, uitleg)
+PAGINAS: dict[str, tuple[str, str, str, str, str]] = {
+    "": (
+        "Wat kost kerstverlichting aan stroom? Reken het uit voor je hele huis",
+        "Wat kost jouw kerstverlichting aan stroom?",
+        "Vul in welke kerstverlichting je hebt en hoe lang hij brandt, en zie wat het per dag en per kerst kost. Led, gloeilampjes, lichtgordijn en opblaasfiguren.",
+        "",
+        "Zet in wat je hebt: het aantal per soort, het wattage staat meestal op het label of de verpakking. De stroomprijs is een aanname die je zelf aanpast.",
+    ),
+    "ledsnoer": (
+        "Wat kost een LED-lichtsnoer aan stroom? Per dag en per kerst",
+        "Wat kost een LED-lichtsnoer aan stroom?",
+        "Een led-kerstverlichtingsnoer van 50 tot 100 lampjes kost bijna niets aan stroom. Reken uit hoeveel per dag, per maand en per kerst.",
+        "ledsnoer",
+        "Led is zuinig: een snoer van 5 watt dat 6 uur per dag brandt kost ongeveer 1 cent per dag. Vul het wattage van je eigen snoer in.",
+    ),
+    "oude-kerstverlichting": (
+        "Wat kost oude kerstverlichting met gloeilampjes aan stroom?",
+        "Wat kost oude kerstverlichting met gloeilampjes?",
+        "Een oud snoer met gloeilampjes gebruikt ongeveer acht keer zoveel stroom als led. Reken uit wat het jou kost per kerst en wat vervangen scheelt.",
+        "oude-kerstverlichting",
+        "Een snoer van 100 gloeilampjes trekt rond de 40 watt. Dat is een stuk meer dan een led-snoer van 5 watt, en het wordt ook warm.",
+    ),
+    "lichtgordijn": (
+        "Wat kost een lichtgordijn aan stroom? Kosten per dag en per kerst",
+        "Wat kost een LED-lichtgordijn aan stroom?",
+        "Een led-lichtgordijn van 3 bij 3 meter gebruikt zo'n 15 watt. Reken uit wat dat per dag en per kerst kost.",
+        "lichtgordijn",
+        "Een lichtgordijn heeft veel lampjes maar is nog steeds led. Het meeste verbruik zit in de uren dat hij aan staat, dus een timer helpt.",
+    ),
+    "kerstboom": (
+        "Wat kost kerstboomverlichting aan stroom? Led of gloeilampjes",
+        "Wat kost de verlichting van je kerstboom aan stroom?",
+        "Led-verlichting voor de kerstboom kost een paar cent per week. Reken het uit voor jouw boom en het aantal uren dat hij brandt.",
+        "kerstboom",
+        "Een boom met 200 ledlampjes zit rond de 8 watt. Laat hem niet de hele nacht aan: een timer scheelt de helft.",
+    ),
+    "opblaasfiguur": (
+        "Wat kost een opblaasbare kerstman aan stroom? Ventilator draait de hele dag",
+        "Wat kost een opblaasbare kerstman of sneeuwpop aan stroom?",
+        "Een opblaasfiguur gebruikt veel meer stroom dan lampjes, omdat de ventilator blijft blazen. Reken uit wat jouw figuur kost per kerst.",
+        "opblaasfiguur",
+        "De ventilator in een opblaasfiguur trekt 50 tot 100 watt, genoeg om meer te kosten dan al je lampjes samen. Een timer met 6 uur in plaats van 24 scheelt veel.",
+    ),
+    "buitenverlichting": (
+        "Wat kost buitenverlichting met kerst aan stroom? Dak, raam en tuin",
+        "Wat kost kerstverlichting buiten aan het huis?",
+        "Reken uit wat een lichtslang of snoer langs je dak, raam of tuin kost, per dag en per kerst, led of niet.",
+        "buitenverlichting",
+        "Buiten brandt het licht vaak langer en gaat het al om vier uur aan. Vul in hoeveel uur het echt brandt.",
+    ),
+    "projector": (
+        "Wat kost een kerstprojector of laserlamp aan stroom?",
+        "Wat kost een kerstprojector of laserlamp aan stroom?",
+        "Een lamp die sterretjes of sneeuw op je gevel projecteert gebruikt weinig stroom. Reken uit hoeveel per kerst.",
+        "projector",
+        "Een projector van 10 watt die 6 uur per dag brandt kost ongeveer 2 cent per dag. Veel minder dan een opblaasfiguur.",
+    ),
+    "led-of-gloeilamp": (
+        "Kerstverlichting: led of gloeilampjes, wat scheelt het in euro's?",
+        "Led of gloeilampjes: wat scheelt het in euro's?",
+        "Zet je oude gloeilampjes naast led en zie wat vervangen per kerst bespaart. Met jouw eigen uren en stroomprijs.",
+        "vergelijk",
+        "Zelfde snoer, zelfde uren, andere lampjes: het verschil zie je hieronder. Een led-snoer verdient zichzelf in een paar jaar terug.",
+    ),
+}
+
+ICS = (
+    "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Clardale//Kerstlicht//NL\r\n"
+    "CALSCALE:GREGORIAN\r\nX-WR-CALNAME:Kerstverlichting op tijd uit\r\n"
+    "BEGIN:VEVENT\r\nUID:kerstlicht-timer-1@clardale.com\r\nDTSTAMP:20261210T120000Z\r\n"
+    "DTSTART;VALUE=DATE:20261211\r\nDURATION:P1D\r\n"
+    "SUMMARY:Kerstverlichting op een timer zetten\r\n"
+    f"DESCRIPTION:Een timer van 6 uur in plaats van de hele dag scheelt de helft aan stroom. {ADRES}/\r\n"
+    "END:VEVENT\r\n"
+    "BEGIN:VEVENT\r\nUID:kerstlicht-uit-1@clardale.com\r\nDTSTAMP:20261210T120000Z\r\n"
+    "DTSTART;VALUE=DATE:20270106\r\nDURATION:P1D\r\n"
+    "SUMMARY:Kerstverlichting uit en opruimen\r\n"
+    f"DESCRIPTION:Driekoningen: de kerstperiode is voorbij. Stekker eruit scheelt stroom. {ADRES}/\r\n"
+    "BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:Kerstverlichting uit\r\nTRIGGER:-PT12H\r\nEND:VALARM\r\n"
+    "END:VEVENT\r\nEND:VCALENDAR\r\n"
+)
+
+
+def _pagina(slug: str) -> str:
+    titel, kop, beschrijving, soort, uitleg = PAGINAS[slug]
+    canoniek = f"{ADRES}/{slug}" if slug else f"{ADRES}/"
+    links = "".join(
+        f'<li><a href="/{s}">{html_escape(k)}</a></li>'
+        for s, (_, k, _, _, _) in PAGINAS.items()
+        if s != slug
+    )
+    html = (STATISCH / "pagina.html").read_text(encoding="utf-8")
+    vervangingen = {
+        "@UMAMI@": UMAMI,
+        "@TITEL@": html_escape(titel),
+        "@KOP@": html_escape(kop),
+        "@BESCHRIJVING@": html_escape(beschrijving, quote=True),
+        "@CANONIEK@": canoniek,
+        "@SOORT@": soort,
+        "@UITLEG@": html_escape(uitleg),
+        "@ANDERE@": links,
+    }
+    for sleutel, waarde in vervangingen.items():
+        html = html.replace(sleutel, waarde)
+    return html
 
 
 def maak_app() -> FastAPI:
@@ -12,5 +172,48 @@ def maak_app() -> FastAPI:
     @app.api_route("/gezond", methods=["GET", "HEAD"])
     def gezond() -> PlainTextResponse:
         return PlainTextResponse("ok")
+
+    @app.get("/")
+    def start() -> Response:
+        return Response(_pagina(""), media_type="text/html; charset=utf-8")
+
+    @app.get("/soorten.js")
+    def soorten_js() -> Response:
+        data = ",".join(
+            f'"{s}":{{"naam":"{naam}","watt":{watt},"uitleg":"{uitleg}"}}'
+            for s, (naam, watt, uitleg) in SOORTEN.items()
+        )
+        return Response(f"window.SOORTEN={{{data}}};\n", media_type="text/javascript")
+
+    @app.get("/kerstlicht.ics")
+    def ics() -> Response:
+        return Response(ICS, media_type="text/calendar; charset=utf-8")
+
+    @app.get(f"/{INDEXNOW_SLEUTEL}.txt", response_class=PlainTextResponse)
+    def indexnow() -> str:
+        return INDEXNOW_SLEUTEL + "\n"
+
+    @app.get("/robots.txt")
+    def robots() -> PlainTextResponse:
+        return PlainTextResponse(
+            f"User-agent: *\nAllow: /\nSitemap: {ADRES}/sitemap.xml\n"
+        )
+
+    @app.get("/sitemap.xml")
+    def sitemap() -> Response:
+        urls = "".join(
+            f"<url><loc>{escape(ADRES)}/{slug}</loc></url>" for slug in PAGINAS
+        )
+        xml = (
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n'
+        )
+        return Response(xml, media_type="application/xml")
+
+    @app.get("/{slug}")
+    def pagina(slug: str) -> Response:
+        if not slug or slug not in PAGINAS:
+            raise HTTPException(status_code=404)
+        return Response(_pagina(slug), media_type="text/html; charset=utf-8")
 
     return app
