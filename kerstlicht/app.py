@@ -253,13 +253,21 @@ def maak_app() -> FastAPI:
     @app.get("/sitemap.xml")
     def sitemap() -> Response:
         urls = "".join(
-            f"<url><loc>{escape(ADRES)}/{slug}</loc></url>" for slug in PAGINAS
+            f"<url><loc>{escape(ADRES)}/{slug}</loc></url>"
+            for slug in [*PAGINAS, "witte-kerst"]
         )
         xml = (
             '<?xml version="1.0" encoding="UTF-8"?>\n'
             f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n'
         )
         return Response(xml, media_type="application/xml")
+
+    @app.get("/witte-kerst")
+    def witte_kerst() -> Response:
+        return Response(
+            (STATISCH / "witte-kerst.html").read_text(encoding="utf-8"),
+            media_type="text/html; charset=utf-8",
+        )
 
     @app.get("/{slug}")
     def pagina(slug: str) -> Response:

@@ -40,3 +40,14 @@ def test_sitemap_robots_indexnow_en_agenda():
     ics = klant.get("/kerstlicht.ics")
     assert ics.headers["content-type"].startswith("text/calendar")
     assert ics.text.count("BEGIN:VEVENT") == 2
+
+
+def test_witte_kerst_pagina_en_sitemap() -> None:
+    from fastapi.testclient import TestClient
+
+    klant = TestClient(maak_app())
+    antwoord = klant.get("/witte-kerst")
+    assert antwoord.status_code == 200
+    assert "Hoe vaak is het witte kerst" in antwoord.text
+    assert "De Bilt" in antwoord.text
+    assert "/witte-kerst" in klant.get("/sitemap.xml").text
