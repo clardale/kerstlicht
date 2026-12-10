@@ -9,6 +9,8 @@ from xml.sax.saxutils import escape
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import PlainTextResponse, Response
 
+from kerstlicht.seizoensblok import blok as feestdagenblok
+
 ADRES = "https://kerstlicht.clardale.com"
 STATISCH = Path(__file__).parent / "static"
 UMAMI = "0966d553-9015-4c70-9e80-5f873367a3d9"
@@ -208,6 +210,7 @@ def _pagina(slug: str) -> str:
         "@SOORT@": soort,
         "@UITLEG@": html_escape(uitleg),
         "@ANDERE@": links,
+        "<footer>": feestdagenblok() + "<footer>",
     }
     for sleutel, waarde in vervangingen.items():
         html = html.replace(sleutel, waarde)
