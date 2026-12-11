@@ -69,3 +69,9 @@ def test_zonsondergang_op_kortste_dag_rond_half_vijf():
 
     z = zonsondergang(date(2026, 12, 21))
     assert (z.hour, 25 <= z.minute <= 35) == (16, True)
+
+
+def test_pagina_noemt_zonsondergang_van_vandaag():
+    r = klant.get("/")
+    assert "Vandaag gaat de zon onder om " in r.text
+    assert "@VANDAAG@" not in r.text
