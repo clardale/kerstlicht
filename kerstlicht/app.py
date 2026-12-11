@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import date, datetime
 from html import escape as html_escape
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -197,6 +197,24 @@ ICS = (
 )
 
 
+def aftelregel(dag: date) -> str:
+    """Dagelijkse terugkomreden: hoeveel dagen nog tot kerst, of tot Driekoningen als het kerst is geweest."""
+    if dag.month == 1 and dag.day < 6:
+        return f"Nog {6 - dag.day} dagen tot Driekoningen, dan mag de verlichting uit."
+    kerst = date(dag.year, 12, 25)
+    n = (kerst - dag).days
+    if n > 1:
+        return f"Nog {n} dagen tot eerste kerstdag."
+    if n == 1:
+        return "Morgen is het eerste kerstdag."
+    if n == 0:
+        return "Vandaag is het eerste kerstdag."
+    rest = (date(dag.year + 1, 1, 6) - dag).days
+    if 0 < rest <= 12:
+        return f"Nog {rest} dagen tot Driekoningen, dan mag de verlichting uit."
+    return ""
+
+
 def _pagina(slug: str) -> str:
     titel, kop, beschrijving, soort, uitleg = PAGINAS[slug]
     canoniek = f"{ADRES}/{slug}" if slug else f"{ADRES}/"
@@ -207,7 +225,15 @@ def _pagina(slug: str) -> str:
     )
     links += '<li><a href="/aan-en-uit">Hoe laat zet je je verlichting aan?</a></li>'
     html = (STATISCH / "pagina.html").read_text(encoding="utf-8")
+    vandaag = datetime.now(zonsondergang.AMSTERDAM)
+    ondergang = zonsondergang.zonsondergang(vandaag.date())
+    vandaag_tekst = (
+        f"{aftelregel(vandaag.date())} "
+        f"Vandaag gaat de zon onder om {ondergang:%H:%M}: pas dan hoeft je verlichting aan. "
+        '<a href="/aan-en-uit">Zonsondergang per dag</a>'
+    )
     vervangingen = {
+        "@VANDAAG@": vandaag_tekst,
         "@UMAMI@": UMAMI,
         "@TITEL@": html_escape(titel),
         "@KOP@": html_escape(kop),

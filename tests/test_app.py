@@ -69,3 +69,21 @@ def test_zonsondergang_op_kortste_dag_rond_half_vijf():
 
     z = zonsondergang(date(2026, 12, 21))
     assert (z.hour, 25 <= z.minute <= 35) == (16, True)
+
+
+def test_pagina_noemt_zonsondergang_van_vandaag():
+    r = klant.get("/")
+    assert "Vandaag gaat de zon onder om " in r.text
+    assert "@VANDAAG@" not in r.text
+
+
+def test_aftelregel():
+    from datetime import date
+
+    from kerstlicht.app import aftelregel
+
+    assert aftelregel(date(2026, 12, 11)) == "Nog 14 dagen tot eerste kerstdag."
+    assert aftelregel(date(2026, 12, 24)).startswith("Morgen")
+    assert aftelregel(date(2026, 12, 25)).startswith("Vandaag")
+    assert "Driekoningen" in aftelregel(date(2026, 12, 30))
+    assert aftelregel(date(2026, 6, 1)).startswith("Nog")
