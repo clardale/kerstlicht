@@ -267,6 +267,20 @@ PAGINAS: dict[str, tuple[str, str, str, str, str]] = {
         "lichtfiguur",
         "Vul het aantal figuren in dat je neerzet. Een timer of schemerschakelaar voorkomt dat ze de hele nacht branden.",
     ),
+    "kerstverlichting-balkon": (
+        "Wat kost kerstverlichting op het balkon aan stroom? Per dag en per kerst",
+        "Wat kost kerstverlichting op je balkon aan stroom?",
+        "Een lichtslang langs de balustrade of een snoer om de plantenbak: reken uit wat je balkon per dag en per kerst aan stroom kost.",
+        "lichtslang",
+        "Balkonverlichting brandt vaak elke avond tot laat. Zet de uren op wat jij echt aan hebt, en kijk wat een timer scheelt.",
+    ),
+    "kerstverlichting-raam": (
+        "Wat kost kerstverlichting in het raam aan stroom? Sterren en figuren",
+        "Wat kost kerstverlichting in je raam aan stroom?",
+        "Lichtsterren, figuurtjes en een lichtsnoer in de vensterbank: elk een paar watt, samen toch een paar euro. Reken uit wat jouw ramen kosten.",
+        "raamster",
+        "Tel alle ramen mee waar iets brandt. Een raam met één ster is bijna gratis, een hele straatkant vol loopt op.",
+    ),
     "led-of-gloeilamp": (
         "Kerstverlichting: led of gloeilampjes, wat scheelt het in euro's?",
         "Led of gloeilampjes: wat scheelt het in euro's?",
