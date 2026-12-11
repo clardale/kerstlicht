@@ -103,6 +103,16 @@ SOORTEN: dict[str, tuple[str, int, str]] = {
         2,
         "Een adapter die altijd in het stopcontact zit trekt een paar watt, ook als de lampjes zelf uit zijn.",
     ),
+    "slim": (
+        "Slimme led-kerstverlichting met app (wifi of bluetooth)",
+        6,
+        "Een slim lichtsnoer of lichtgordijn met app heeft een chipje dat blijft meeluisteren: 1 tot 2 watt extra, ook als de lampjes uit zijn.",
+    ),
+    "lichtbollen": (
+        "Lichtbollen of verlichte kerstbollen voor in de tuin (led)",
+        5,
+        "Een led-lichtbol of verlicht kerstbal-figuur voor buiten: 3 tot 8 watt per stuk, vaak met een eigen stekker of zonnepaneeltje.",
+    ),
 }
 
 # slug -> (titel, kop, beschrijving, soort of "" voor het hele huis, uitleg)
@@ -218,6 +228,20 @@ PAGINAS: dict[str, tuple[str, str, str, str, str]] = {
         "Een adapter die in het stopcontact blijft zitten, trekt ook stroom als de lampjes uit zijn. Reken uit wat dat in december en in het hele jaar kost.",
         "adapter",
         "Zet de uren hoog (24) als de adapter altijd in het stopcontact zit. Zo zie je wat stand-by kost, en waarom een schakelaar of timer loont.",
+    ),
+    "slimme-kerstverlichting": (
+        "Wat kost slimme kerstverlichting met app aan stroom? Stand-by",
+        "Wat kost slimme kerstverlichting met app aan stroom?",
+        "Slimme led-verlichting met wifi of bluetooth trekt ook stroom als de lampjes uit zijn. Reken uit wat dat in december kost, naast een gewoon lichtsnoer.",
+        "slim",
+        "Zet de uren op 24 als het snoer altijd aan het stopcontact zit: het chipje blijft wakker. Een timer in de app zet de lampjes uit, maar niet het chipje.",
+    ),
+    "lichtbollen": (
+        "Wat kosten led-lichtbollen in de tuin aan stroom? Per dag en per kerst",
+        "Wat kosten lichtbollen in de tuin aan stroom?",
+        "Led-lichtbollen of verlichte kerstfiguren in de tuin kosten per stuk weinig, maar met tien stuks tel je het toch. Reken uit wat het per kerst kost.",
+        "lichtbollen",
+        "Vul het aantal bollen in dat je neerzet. Op een zonnepaneeltje kost het niets, aan een stekker een paar cent per bol per kerst.",
     ),
     "led-of-gloeilamp": (
         "Kerstverlichting: led of gloeilampjes, wat scheelt het in euro's?",
