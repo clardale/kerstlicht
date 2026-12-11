@@ -92,3 +92,35 @@ def tabel(vandaag: date) -> str:
 
 def eerste_tijd(vandaag: date) -> str:
     return f"{zonsondergang(dagen(vandaag)[0]):%H:%M}"
+
+
+def agenda(vandaag: date) -> str:
+    """Agendabestand: per dag een herinnering "kerstverlichting aan" op het moment van zonsondergang."""
+    regels = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Clardale//Kerstlicht zonsondergang//NL",
+        "CALSCALE:GREGORIAN",
+        "X-WR-CALNAME:Kerstverlichting aan bij zonsondergang",
+    ]
+    for d in dagen(vandaag):
+        zon = zonsondergang(d)
+        begin = zon.astimezone(timezone.utc)
+        einde = begin + timedelta(minutes=15)
+        regels += [
+            "BEGIN:VEVENT",
+            f"UID:kerstlicht-zon-{d:%Y%m%d}@clardale.com",
+            f"DTSTAMP:{d:%Y%m%d}T000000Z",
+            f"DTSTART:{begin:%Y%m%dT%H%M%S}Z",
+            f"DTEND:{einde:%Y%m%dT%H%M%S}Z",
+            f"SUMMARY:Kerstverlichting aan (zon onder {zon:%H:%M})",
+            "DESCRIPTION:Pas als het donker wordt hoeft je kerstverlichting aan. https://kerstlicht.clardale.com/aan-en-uit",
+            "BEGIN:VALARM",
+            "ACTION:DISPLAY",
+            "DESCRIPTION:Kerstverlichting aan",
+            "TRIGGER:PT0S",
+            "END:VALARM",
+            "END:VEVENT",
+        ]
+    regels.append("END:VCALENDAR")
+    return "\r\n".join(regels) + "\r\n"

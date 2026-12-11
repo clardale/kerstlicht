@@ -87,3 +87,10 @@ def test_aftelregel():
     assert aftelregel(date(2026, 12, 25)).startswith("Vandaag")
     assert "Driekoningen" in aftelregel(date(2026, 12, 30))
     assert aftelregel(date(2026, 6, 1)).startswith("Nog")
+
+
+def test_zonsondergang_agenda_heeft_een_afspraak_per_dag():
+    r = klant.get("/zonsondergang.ics")
+    assert r.headers["content-type"].startswith("text/calendar")
+    assert r.text.count("BEGIN:VEVENT") == r.text.count("END:VEVENT") >= 20
+    assert "TRIGGER:PT0S" in r.text and r.text.endswith("END:VCALENDAR\r\n")

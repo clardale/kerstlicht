@@ -272,6 +272,13 @@ def maak_app() -> FastAPI:
     def ics() -> Response:
         return Response(ICS, media_type="text/calendar; charset=utf-8")
 
+    @app.get("/zonsondergang.ics")
+    def zonsondergang_ics() -> Response:
+        vandaag = datetime.now(zonsondergang.AMSTERDAM).date()
+        return Response(
+            zonsondergang.agenda(vandaag), media_type="text/calendar; charset=utf-8"
+        )
+
     @app.get(f"/{INDEXNOW_SLEUTEL}.txt", response_class=PlainTextResponse)
     def indexnow() -> str:
         return INDEXNOW_SLEUTEL + "\n"
