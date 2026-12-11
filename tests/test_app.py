@@ -51,3 +51,21 @@ def test_witte_kerst_pagina_en_sitemap() -> None:
     assert "Hoe vaak is het witte kerst" in antwoord.text
     assert "De Bilt" in antwoord.text
     assert "/witte-kerst" in klant.get("/sitemap.xml").text
+
+
+def test_aan_en_uit_toont_zonsondergang_per_dag():
+    r = klant.get("/aan-en-uit")
+    assert r.status_code == 200
+    assert UMAMI in r.text
+    assert "@" not in r.text.replace("@media", "")
+    assert "<tr" in r.text and "uur</td>" in r.text
+    assert "/aan-en-uit</loc>" in klant.get("/sitemap.xml").text
+
+
+def test_zonsondergang_op_kortste_dag_rond_half_vijf():
+    from datetime import date
+
+    from kerstlicht.zonsondergang import zonsondergang
+
+    z = zonsondergang(date(2026, 12, 21))
+    assert (z.hour, 25 <= z.minute <= 35) == (16, True)

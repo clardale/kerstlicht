@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@TITEL@</title>
+<meta name="description" content="@BESCHRIJVING@">
+<link rel="canonical" href="https://kerstlicht.clardale.com/aan-en-uit">
+<meta property="og:title" content="@TITEL@">
+<meta property="og:description" content="@BESCHRIJVING@">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#14301f">
+<style>
+:root{--bos:#14301f;--rood:#b3262f;--goud:#ffd166;--inkt:#1f2a24;--zacht:#5b6a61;--rand:#d9e2db;--vlak:#fff;--bg:#f3f7f4;--sneeuw:#2b6cb0;--vorst:#9cc3e6;--zacht2:#e3e9e5}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--inkt);background:var(--bg)}
+header{background:var(--bos);color:#fff;padding:14px 18px;font-weight:700;font-size:1.15rem}
+header a{color:#fff;text-decoration:none}
+header i{font-style:normal;color:var(--goud)}
+main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.65rem;line-height:1.2;margin:.2em 0 .3em}
+h2{font-size:1.2rem;margin:1.6em 0 .4em}
+p{margin:.5em 0}
+.lead{color:var(--zacht)}
+label{display:block;font-weight:600;margin:1em 0 .3em}
+select{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--rand);border-radius:10px;background:#fff;color:var(--inkt)}
+select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--goud);outline-offset:1px}
+.groot{background:var(--bos);color:#fff;border-radius:14px;padding:14px 16px;margin:1.2em 0;text-align:center}
+.groot b{display:block;font-size:2.6rem;line-height:1.1;color:var(--goud)}
+.raster{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:1em 0}
+.raster span{aspect-ratio:1;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:.62rem;color:#1f2a24;background:var(--zacht2)}
+.raster .v1{background:var(--vorst)}
+.raster .v2{background:var(--sneeuw);color:#fff;font-weight:700}
+.legenda{display:flex;gap:14px;flex-wrap:wrap;font-size:.88rem;color:var(--zacht)}
+.legenda i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+.klein{font-size:.9rem;color:var(--zacht)}
+.acties{display:flex;gap:10px;flex-wrap:wrap;margin:.8em 0}
+.knop{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 18px;background:var(--rood);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+.stil{background:#fff;color:var(--bos);border:1.5px solid var(--bos)}
+footer{max-width:640px;margin:0 auto;padding:0 16px 40px;color:var(--zacht);font-size:.88rem}
+@media (min-width:700px){h1{font-size:2rem}.raster{grid-template-columns:repeat(15,1fr)}}
+.vandaag td{font-weight:700;background:#fff3d1}table{border-collapse:collapse;width:100%;margin:1em 0}td,th{padding:8px 10px;border-bottom:1px solid var(--rand);text-align:left}th{font-size:.88rem;color:var(--zacht)}</style>
+<script defer src="/m/script.js" data-website-id="0966d553-9015-4c70-9e80-5f873367a3d9" data-host-url="https://kerstlicht.clardale.com/m" data-domains="kerstlicht.clardale.com" data-exclude-hash="true" data-exclude-search="false"></script>
+</head>
+<body>
+<header><a href="/">Kerst<i>licht</i></a></header>
+<main>
+<h1>Hoe laat zet je je kerstverlichting aan?</h1>
+<p class="lead">Rond de kortste dag gaat de zon in Nederland om half vijf onder. Je lampjes hoeven dus niet vóór die tijd aan. Vanavond gaat de zon onder om <b>@EERSTE@</b>.</p>
+<div class="groot"><b>@EERSTE@</b>Zonsondergang, eerste dag in de tabel</div>
+<p>Zet je timer op zonsondergang en op een vast uitschakeltijdstip (bijvoorbeeld 22:00). Zo brandt het licht alleen als je het ziet. Een timer van 6 uur in plaats van de hele dag scheelt de helft aan stroom, en zie je de kosten voor jouw lampjes op <a href="/">de rekenhulp</a>.</p>
+<h2>Zonsondergang per dag tot Driekoningen</h2>
+<table><thead><tr><th>Dag</th><th>Zon onder</th><th>Licht tot 22:00</th></tr></thead><tbody>@TABEL@</tbody></table>
+<p class="klein">Berekend voor het midden van het land (Utrecht); in het oosten gaat de zon een paar minuten eerder onder, in het westen later. Een paar minuten verschil per plaats, in Zeeland en Groningen hooguit een kwartier.</p>
+<div class="acties"><a class="knop" href="/kerstlicht.ics">Herinnering in je agenda</a><a class="knop stil" href="/">Wat kost je kerstverlichting?</a></div>
+</main>
+<footer>Kerstlicht is een project van Clardale, gemaakt met AI. Tijden berekend, niet gemeten.</footer>
+</body>
+</html>

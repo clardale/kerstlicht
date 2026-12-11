@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import datetime
 from html import escape as html_escape
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -11,7 +12,7 @@ from fastapi.responses import PlainTextResponse, Response
 
 from kerstlicht.seizoensblok import blok as feestdagenblok
 
-from kerstlicht import foutmelding
+from kerstlicht import foutmelding, zonsondergang
 
 foutmelding.start()
 
@@ -204,6 +205,7 @@ def _pagina(slug: str) -> str:
         for s, (_, k, _, _, _) in PAGINAS.items()
         if s != slug
     )
+    links += '<li><a href="/aan-en-uit">Hoe laat zet je je verlichting aan?</a></li>'
     html = (STATISCH / "pagina.html").read_text(encoding="utf-8")
     vervangingen = {
         "@UMAMI@": UMAMI,
@@ -258,7 +260,7 @@ def maak_app() -> FastAPI:
     def sitemap() -> Response:
         urls = "".join(
             f"<url><loc>{escape(ADRES)}/{slug}</loc></url>"
-            for slug in [*PAGINAS, "witte-kerst"]
+            for slug in [*PAGINAS, "witte-kerst", "aan-en-uit"]
         )
         xml = (
             '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -272,6 +274,21 @@ def maak_app() -> FastAPI:
             (STATISCH / "witte-kerst.html").read_text(encoding="utf-8"),
             media_type="text/html; charset=utf-8",
         )
+
+    @app.get("/aan-en-uit")
+    def aan_en_uit() -> Response:
+        vandaag = datetime.now(zonsondergang.AMSTERDAM).date()
+        html = (STATISCH / "aan-en-uit.html").read_text(encoding="utf-8")
+        titel = "Hoe laat zet je je kerstverlichting aan? Zonsondergang per dag"
+        beschrijving = "Zonsondergang per dag tot Driekoningen, zodat je timer pas aangaat als het donker wordt. Scheelt stroom."
+        for sleutel, waarde in {
+            "@TITEL@": titel,
+            "@BESCHRIJVING@": beschrijving,
+            "@EERSTE@": zonsondergang.eerste_tijd(vandaag),
+            "@TABEL@": zonsondergang.tabel(vandaag),
+        }.items():
+            html = html.replace(sleutel, waarde)
+        return Response(html, media_type="text/html; charset=utf-8")
 
     @app.get("/{slug}")
     def pagina(slug: str) -> Response:
