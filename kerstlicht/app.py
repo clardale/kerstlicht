@@ -113,6 +113,16 @@ SOORTEN: dict[str, tuple[str, int, str]] = {
         5,
         "Een led-lichtbol of verlicht kerstbal-figuur voor buiten: 3 tot 8 watt per stuk, vaak met een eigen stekker of zonnepaneeltje.",
     ),
+    "ledneon": (
+        "Led-neonbord of neonslang met kersttekst",
+        10,
+        "Een led-neonslang of lichtgevende kersttekst trekt ongeveer 8 tot 15 watt, veel meer dan een gewoon ledsnoer.",
+    ),
+    "lichtfiguur": (
+        "Verlicht kerstfiguur van draad (rendier, ster of sneeuwpop, led)",
+        12,
+        "Een lichtgevend rendier of sneeuwpop van draad met led zit op 8 tot 20 watt, afhankelijk van de grootte.",
+    ),
 }
 
 # slug -> (titel, kop, beschrijving, soort of "" voor het hele huis, uitleg)
@@ -242,6 +252,20 @@ PAGINAS: dict[str, tuple[str, str, str, str, str]] = {
         "Led-lichtbollen of verlichte kerstfiguren in de tuin kosten per stuk weinig, maar met tien stuks tel je het toch. Reken uit wat het per kerst kost.",
         "lichtbollen",
         "Vul het aantal bollen in dat je neerzet. Op een zonnepaneeltje kost het niets, aan een stekker een paar cent per bol per kerst.",
+    ),
+    "led-neon-kerst": (
+        "Wat kost een led-neonbord met kersttekst aan stroom? Per dag en per kerst",
+        "Wat kost een led-neonbord voor kerst aan stroom?",
+        "Een led-neonbord of neonslang met kersttekst ziet er mooi uit, maar trekt meer dan een lichtsnoer. Reken uit wat het per dag en per kerst kost.",
+        "ledneon",
+        "Neon staat vaak lang aan, zeker in de woonkamer. Zet de uren op wat jij echt aan hebt en kijk wat een uur minder scheelt.",
+    ),
+    "verlicht-kerstfiguur": (
+        "Wat kost een verlicht rendier of kerstfiguur in de tuin aan stroom?",
+        "Wat kost een verlicht rendier of kerstfiguur aan stroom?",
+        "Een lichtgevend rendier, ster of sneeuwpop van draad met led kost per stuk een paar cent per avond. Met een hele tuin vol loopt het op: reken het uit.",
+        "lichtfiguur",
+        "Vul het aantal figuren in dat je neerzet. Een timer of schemerschakelaar voorkomt dat ze de hele nacht branden.",
     ),
     "led-of-gloeilamp": (
         "Kerstverlichting: led of gloeilampjes, wat scheelt het in euro's?",
