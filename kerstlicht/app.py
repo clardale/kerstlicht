@@ -83,6 +83,26 @@ SOORTEN: dict[str, tuple[str, int, str]] = {
         10,
         "Een net van led-lampjes over een struik: 8 tot 15 watt, en het brandt vaak de hele avond.",
     ),
+    "lichtslang": (
+        "Led-lichtslang (10 meter, buiten)",
+        10,
+        "Een lichtslang van 10 meter met led zit op 8 tot 15 watt; een oude met gloeilampjes kan 100 watt of meer trekken.",
+    ),
+    "kerstkrans": (
+        "Verlichte kerstkrans voor de deur (led)",
+        3,
+        "Een voorgelichte krans of slinger met led zit op 2 tot 5 watt, vaak via een adapter of stekker.",
+    ),
+    "ledkaarsen": (
+        "Elektrische ledkaarsen in de vensterbank (set van 2)",
+        4,
+        "Een paar elektrische kaarsen voor in het raam: 2 tot 6 watt samen. Op batterijen kost het bijna niets, maar de batterijen wel.",
+    ),
+    "adapter": (
+        "Adapter of trafo van een lichtsnoer (stand-by)",
+        2,
+        "Een adapter die altijd in het stopcontact zit trekt een paar watt, ook als de lampjes zelf uit zijn.",
+    ),
 }
 
 # slug -> (titel, kop, beschrijving, soort of "" voor het hele huis, uitleg)
@@ -170,6 +190,34 @@ PAGINAS: dict[str, tuple[str, str, str, str, str]] = {
         "Een led-lichtnet over struik of heg brandt buiten vaak de hele avond. Reken uit wat het per dag en per kerst kost.",
         "lichtnet",
         "Een net van 3 bij 2 meter zit rond 10 watt. Het is led, dus vooral de uren tellen; een timer die om 22 uur uitzet scheelt veel.",
+    ),
+    "lichtslang": (
+        "Wat kost een lichtslang buiten aan stroom? Led per dag en per kerst",
+        "Wat kost een lichtslang buiten aan stroom?",
+        "Een lichtslang langs oprit, tuinpad of terras brandt vaak de hele avond. Reken uit wat 10 meter led kost, en wat een oude slang kost.",
+        "lichtslang",
+        "Een ledslang van 10 meter zit rond 10 watt. Is de slang ouder en heeft hij gloeilampjes, vul dan 100 watt of meer in: dat scheelt een factor tien.",
+    ),
+    "kerstkrans": (
+        "Wat kost een verlichte kerstkrans aan stroom? Per dag en per kerst",
+        "Wat kost een verlichte kerstkrans of deurslinger?",
+        "Een voorgelichte krans voor de voordeur brandt vaak de hele avond. Reken uit wat dat per kerst kost.",
+        "kerstkrans",
+        "Een ledkrans van 3 watt die 8 uur per dag brandt, kost per kerst minder dan een euro. Pas uren en stroomprijs aan.",
+    ),
+    "ledkaarsen": (
+        "Wat kosten elektrische ledkaarsen aan stroom? Vensterbank, per kerst",
+        "Wat kosten elektrische ledkaarsen in het raam?",
+        "Elektrische kaarsen in de vensterbank zijn zuinig, maar ze staan vaak weken aan. Reken uit wat een set per kerst kost.",
+        "ledkaarsen",
+        "Twee kaarsen van samen 4 watt die elke avond 6 uur branden, kosten per kerst een paar tientjes cent. Op batterijen? Reken ook de batterijen mee.",
+    ),
+    "adapter": (
+        "Wat kost de adapter van je kerstverlichting aan stroom? Stand-by",
+        "Wat kost de adapter van je lichtsnoer aan stroom?",
+        "Een adapter die in het stopcontact blijft zitten, trekt ook stroom als de lampjes uit zijn. Reken uit wat dat in december en in het hele jaar kost.",
+        "adapter",
+        "Zet de uren hoog (24) als de adapter altijd in het stopcontact zit. Zo zie je wat stand-by kost, en waarom een schakelaar of timer loont.",
     ),
     "led-of-gloeilamp": (
         "Kerstverlichting: led of gloeilampjes, wat scheelt het in euro's?",
