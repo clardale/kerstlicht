@@ -247,6 +247,12 @@ ICS = (
 
 def aftelregel(dag: date) -> str:
     """Dagelijkse terugkomreden: hoeveel dagen nog tot kerst, of tot Driekoningen als het kerst is geweest."""
+    if dag.month == 1 and dag.day == 6:
+        return (
+            "Vandaag is het Driekoningen: de verlichting mag uit en de stekker eruit."
+        )
+    if dag.month == 12 and dag.day == 31:
+        return "Vandaag is het oud en nieuw: een timer van 6 uur scheelt de helft aan stroom."
     if dag.month == 1 and dag.day < 6:
         return f"Nog {6 - dag.day} dagen tot Driekoningen, dan mag de verlichting uit."
     kerst = date(dag.year, 12, 25)

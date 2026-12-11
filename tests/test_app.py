@@ -87,6 +87,8 @@ def test_aftelregel():
     assert aftelregel(date(2026, 12, 25)).startswith("Vandaag")
     assert "Driekoningen" in aftelregel(date(2026, 12, 30))
     assert aftelregel(date(2026, 6, 1)).startswith("Nog")
+    assert "oud en nieuw" in aftelregel(date(2026, 12, 31))
+    assert aftelregel(date(2027, 1, 6)).startswith("Vandaag is het Driekoningen")
 
 
 def test_zonsondergang_agenda_heeft_een_afspraak_per_dag():
