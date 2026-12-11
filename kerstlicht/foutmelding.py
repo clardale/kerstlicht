@@ -5,6 +5,7 @@ Het bedrijf ziet een nieuwe fout elk uur als alarm op het bord."""
 
 from __future__ import annotations
 
+import logging
 import os
 
 
@@ -19,8 +20,8 @@ def start() -> bool:
         include_local_variables=False,
         include_source_context=False,
         max_request_body_size="never",
-        # Logregels blijven broodkruimels; alleen echte uitzonderingen worden een melding.
-        integrations=[LoggingIntegration(event_level=None)],
+        # Ook een gelogde fout (logging.error) wordt een melding, niet alleen een uitzondering.
+        integrations=[LoggingIntegration(event_level=logging.ERROR)],
     )
     sentry_sdk.set_tag("onderdeel", "kerstlicht")
     return True
