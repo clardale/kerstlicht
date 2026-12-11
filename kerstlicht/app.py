@@ -11,6 +11,10 @@ from fastapi.responses import PlainTextResponse, Response
 
 from kerstlicht.seizoensblok import blok as feestdagenblok
 
+from kerstlicht import foutmelding
+
+foutmelding.start()
+
 ADRES = "https://kerstlicht.clardale.com"
 STATISCH = Path(__file__).parent / "static"
 UMAMI = "0966d553-9015-4c70-9e80-5f873367a3d9"

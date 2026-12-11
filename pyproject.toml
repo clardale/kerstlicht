@@ -7,7 +7,11 @@ name = "kerstlicht"
 version = "0.1.0"
 description = "Wat kost kerstverlichting aan stroom: rekenhulp per soort verlichting"
 requires-python = ">=3.12"
-dependencies = ["fastapi>=0.162.0", "uvicorn>=0.30"]
+dependencies = [
+    "fastapi>=0.162.0",
+    "sentry-sdk>=2.40",
+    "uvicorn>=0.30",
+]
 
 [project.optional-dependencies]
 dev = ["pytest>=9,<10", "ruff>=0.16,<0.17", "httpx>=0.28.1", "pytest-xdist>=3,<4"]
