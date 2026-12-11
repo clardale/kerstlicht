@@ -207,7 +207,14 @@ def _pagina(slug: str) -> str:
     )
     links += '<li><a href="/aan-en-uit">Hoe laat zet je je verlichting aan?</a></li>'
     html = (STATISCH / "pagina.html").read_text(encoding="utf-8")
+    vandaag = datetime.now(zonsondergang.AMSTERDAM)
+    ondergang = zonsondergang.zonsondergang(vandaag.date())
+    vandaag_tekst = (
+        f"Vandaag gaat de zon onder om {ondergang:%H:%M}: pas dan hoeft je verlichting aan. "
+        '<a href="/aan-en-uit">Zonsondergang per dag</a>'
+    )
     vervangingen = {
+        "@VANDAAG@": vandaag_tekst,
         "@UMAMI@": UMAMI,
         "@TITEL@": html_escape(titel),
         "@KOP@": html_escape(kop),
