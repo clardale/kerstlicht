@@ -116,3 +116,13 @@ def test_timer_besparing_pagina_en_sitemap() -> None:
     assert antwoord.status_code == 200
     assert "Wat bespaart een timer op kerstverlichting?" in antwoord.text
     assert "/timer-besparing" in klant.get("/sitemap.xml").text
+
+
+def test_kerstboom_lampjes_pagina_en_sitemap() -> None:
+    from fastapi.testclient import TestClient
+
+    klant = TestClient(maak_app())
+    antwoord = klant.get("/kerstboom-lampjes")
+    assert antwoord.status_code == 200
+    assert "Hoeveel lampjes heb je nodig voor een kerstboom?" in antwoord.text
+    assert "/kerstboom-lampjes" in klant.get("/sitemap.xml").text

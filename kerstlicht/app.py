@@ -476,6 +476,9 @@ def _pagina(slug: str) -> str:
         '<li><a href="/wanneer-weghalen">Wanneer haal je de verlichting weg?</a></li>'
     )
     links += '<li><a href="/timer-besparing">Wat bespaart een timer?</a></li>'
+    links += (
+        '<li><a href="/kerstboom-lampjes">Hoeveel lampjes voor een kerstboom?</a></li>'
+    )
     html = (STATISCH / "pagina.html").read_text(encoding="utf-8")
     vandaag = datetime.now(zonsondergang.AMSTERDAM)
     ondergang = zonsondergang.zonsondergang(vandaag.date())
@@ -551,6 +554,7 @@ def maak_app() -> FastAPI:
                 "aan-en-uit",
                 "wanneer-weghalen",
                 "timer-besparing",
+                "kerstboom-lampjes",
             ]
         )
         xml = (
@@ -577,6 +581,13 @@ def maak_app() -> FastAPI:
     def timer_besparing() -> Response:
         return Response(
             (STATISCH / "timer-besparing.html").read_text(encoding="utf-8"),
+            media_type="text/html; charset=utf-8",
+        )
+
+    @app.get("/kerstboom-lampjes")
+    def kerstboom_lampjes() -> Response:
+        return Response(
+            (STATISCH / "kerstboom-lampjes.html").read_text(encoding="utf-8"),
             media_type="text/html; charset=utf-8",
         )
 
