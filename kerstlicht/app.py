@@ -148,6 +148,16 @@ SOORTEN: dict[str, tuple[str, int, str]] = {
         5,
         "Een krans of deurslinger met 50 tot 100 ledlampjes trekt ongeveer 3 tot 8 watt.",
     ),
+    "ledstrip": (
+        "LED-strip van 5 meter (usb of adapter)",
+        10,
+        "Een led-strip van 5 meter met kleurwissel zit op ongeveer 7 tot 15 watt, afhankelijk van de lampjes per meter.",
+    ),
+    "tuinpad": (
+        "Padverlichting met stekker, set van 10 spots (led)",
+        20,
+        "Een set van 10 led-spotjes langs het tuinpad trekt samen ongeveer 10 tot 30 watt.",
+    ),
     "zonnesnoer": (
         "Lichtsnoer op zonne-energie met stekker als reserve (led)",
         4,
@@ -352,6 +362,20 @@ PAGINAS: dict[str, tuple[str, str, str, str, str]] = {
         "In december geeft de zon weinig. Reken uit wat een zonnesnoer kost als hij toch aan de stekker moet.",
         "zonnesnoer",
         "Vul het aantal snoeren in dat je aan de adapter hangt. Zonder adapter kost het niets, maar brandt hij kort.",
+    ),
+    "kerstverlichting-ledstrip": (
+        "Wat kost een LED-strip met kerstverlichting aan stroom?",
+        "Wat kost een LED-strip rond je raam of tv aan stroom?",
+        "Een led-strip lijkt een gadget maar staat vaak uren aan. Reken uit wat hij per avond en per kerst kost.",
+        "ledstrip",
+        "Een strip van 5 meter met kleurwissel gebruikt zo'n 10 watt. Staat hij ook overdag aan, vul dan meer uren in.",
+    ),
+    "kerstverlichting-tuinpad": (
+        "Wat kost kerstverlichting langs het tuinpad aan stroom?",
+        "Wat kost verlichting langs je tuinpad of oprit aan stroom?",
+        "Padverlichting met stekker staat vaak de hele avond aan. Reken uit wat een set spots per avond en per kerst kost.",
+        "tuinpad",
+        "Vul het aantal sets in. Met een schemerschakelaar of timer brandt hij alleen als het donker is.",
     ),
     "led-of-gloeilamp": (
         "Kerstverlichting: led of gloeilampjes, wat scheelt het in euro's?",
