@@ -146,3 +146,12 @@ def test_teller_pagina_en_sitemap() -> None:
     assert antwoord.status_code == 200
     assert "Tot nu toe gekost" in antwoord.text
     assert "/teller" in klant.get("/sitemap.xml").text
+
+
+def test_feed_is_atom_met_een_bericht_per_dag():
+    r = klant.get("/feed.xml")
+    assert r.status_code == 200
+    assert r.headers["content-type"].startswith("application/atom+xml")
+    assert "<entry>" in r.text and "Kerstlicht vandaag aan om" in r.text
+    assert "https://kerstlicht.clardale.com/" in r.text
+    assert 'href="/feed.xml"' in klant.get("/").text

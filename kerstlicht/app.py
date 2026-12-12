@@ -12,7 +12,7 @@ from fastapi.responses import PlainTextResponse, Response
 
 from kerstlicht.seizoensblok import blok as feestdagenblok
 
-from kerstlicht import foutmelding, zonsondergang
+from kerstlicht import feed, foutmelding, zonsondergang
 
 foutmelding.start()
 
@@ -681,6 +681,11 @@ def maak_app() -> FastAPI:
         return Response(
             zonsondergang.agenda(vandaag), media_type="text/calendar; charset=utf-8"
         )
+
+    @app.get("/feed.xml")
+    def atomfeed() -> Response:
+        xml = feed.feed(datetime.now(zonsondergang.AMSTERDAM))
+        return Response(xml, media_type="application/atom+xml; charset=utf-8")
 
     @app.get(f"/{INDEXNOW_SLEUTEL}.txt", response_class=PlainTextResponse)
     def indexnow() -> str:
