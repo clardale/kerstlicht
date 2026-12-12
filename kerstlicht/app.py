@@ -158,6 +158,21 @@ SOORTEN: dict[str, tuple[str, int, str]] = {
         20,
         "Een set van 10 led-spotjes langs het tuinpad trekt samen ongeveer 10 tot 30 watt.",
     ),
+    "trapslinger": (
+        "Verlichte slinger langs de trap of open haard (led, 5 meter)",
+        5,
+        "Een groene slinger met 50 tot 100 ledlampjes langs trapleuning of schoorsteenmantel trekt ongeveer 3 tot 8 watt.",
+    ),
+    "etalage": (
+        "Kerstverlichting in een winkelpui of etalage (led, hele pui)",
+        40,
+        "Een etalage met lichtgordijn, snoeren en een paar spots zit snel op 30 tot 80 watt, en brandt vaak de hele openingstijd.",
+    ),
+    "tuinhuis": (
+        "Kerstverlichting in schuur, tuinhuis of veranda (led)",
+        8,
+        "Een snoer of lichtgordijn in een tuinhuis of onder de veranda trekt ongeveer 5 tot 15 watt.",
+    ),
     "zonnesnoer": (
         "Lichtsnoer op zonne-energie met stekker als reserve (led)",
         4,
@@ -376,6 +391,27 @@ PAGINAS: dict[str, tuple[str, str, str, str, str]] = {
         "Padverlichting met stekker staat vaak de hele avond aan. Reken uit wat een set spots per avond en per kerst kost.",
         "tuinpad",
         "Vul het aantal sets in. Met een schemerschakelaar of timer brandt hij alleen als het donker is.",
+    ),
+    "kerstverlichting-trap": (
+        "Wat kost een kerstslinger langs de trap of haard aan stroom?",
+        "Wat kost een verlichte slinger langs de trap of open haard?",
+        "Een slinger langs trap of schoorsteenmantel brandt vaak de hele avond. Reken uit wat hij per avond en per kerst kost.",
+        "trapslinger",
+        "Vul het aantal slingers in. Led zit rond 5 watt; een oude slinger met gloeilampjes is een factor tien duurder.",
+    ),
+    "kerstverlichting-winkel": (
+        "Wat kost kerstverlichting in een winkel of etalage aan stroom?",
+        "Wat kost kerstverlichting in je winkelpui of etalage?",
+        "Een etalage brandt de hele openingstijd en vaak ook 's avonds. Reken uit wat je kerstpui kost per dag en per kerst, voor de winkel of praktijk.",
+        "etalage",
+        "Zet de uren op openingstijd plus de avond dat de pui aanblijft. Een timer die om 22 uur uitzet is de snelste besparing.",
+    ),
+    "kerstverlichting-tuinhuis": (
+        "Wat kost kerstverlichting in het tuinhuis of onder de veranda?",
+        "Wat kost kerstverlichting in schuur, tuinhuis of veranda?",
+        "Een gezellig tuinhuis met lichtjes lijkt niets te kosten. Reken uit wat het per avond en per kerst is.",
+        "tuinhuis",
+        "Vul het aantal snoeren in. Brandt het alleen als je er zit, zet de uren dan laag.",
     ),
     "led-of-gloeilamp": (
         "Kerstverlichting: led of gloeilampjes, wat scheelt het in euro's?",
