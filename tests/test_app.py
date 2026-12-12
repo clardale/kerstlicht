@@ -136,3 +136,13 @@ def test_snoeren_koppelen_pagina_en_sitemap() -> None:
     assert antwoord.status_code == 200
     assert "één stopcontact of verlengsnoer" in antwoord.text
     assert "/snoeren-koppelen" in klant.get("/sitemap.xml").text
+
+
+def test_teller_pagina_en_sitemap() -> None:
+    from fastapi.testclient import TestClient
+
+    klant = TestClient(maak_app())
+    antwoord = klant.get("/teller")
+    assert antwoord.status_code == 200
+    assert "Tot nu toe gekost" in antwoord.text
+    assert "/teller" in klant.get("/sitemap.xml").text
