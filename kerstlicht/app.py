@@ -178,6 +178,26 @@ SOORTEN: dict[str, tuple[str, int, str]] = {
         4,
         "Een zonnesnoer kost niets zolang de accu vol is; hangt hij in december aan een adapter, dan is het gewoon 2 tot 6 watt.",
     ),
+    "hekwerk": (
+        "Lichtsnoer langs hek of schutting (led, 10 meter)",
+        8,
+        "Een led-snoer van 10 meter langs hek of schutting trekt ongeveer 5 tot 12 watt.",
+    ),
+    "kinderkamer": (
+        "Lichtslinger of sterrenhemel in de kinderkamer (led)",
+        3,
+        "Een kleine slinger of sterrenhemel voor in de kamer trekt 2 tot 5 watt.",
+    ),
+    "carport": (
+        "Kerstverlichting onder carport of overkapping (led)",
+        12,
+        "Een paar snoeren of een lichtgordijn onder een carport trekt samen ongeveer 8 tot 20 watt.",
+    ),
+    "schoorsteenmantel": (
+        "Lichtjes op de schoorsteenmantel of vensterbank (led, batterij of stekker)",
+        4,
+        "Een kleine lichtketting op de mantel of in de vensterbank trekt 2 tot 6 watt.",
+    ),
 }
 
 # slug -> (titel, kop, beschrijving, soort of "" voor het hele huis, uitleg)
@@ -412,6 +432,34 @@ PAGINAS: dict[str, tuple[str, str, str, str, str]] = {
         "Een gezellig tuinhuis met lichtjes lijkt niets te kosten. Reken uit wat het per avond en per kerst is.",
         "tuinhuis",
         "Vul het aantal snoeren in. Brandt het alleen als je er zit, zet de uren dan laag.",
+    ),
+    "kerstverlichting-hek": (
+        "Wat kost kerstverlichting langs het hek of de schutting aan stroom?",
+        "Wat kost een lichtsnoer langs hek of schutting?",
+        "Een snoer langs de schutting brandt vaak elke avond. Reken uit wat het per avond en per kerst kost.",
+        "hekwerk",
+        "Vul het aantal snoeren in. Een snoer van 10 meter in led zit rond 8 watt.",
+    ),
+    "kerstverlichting-kinderkamer": (
+        "Wat kost een lichtslinger in de kinderkamer aan stroom?",
+        "Wat kost een lichtslinger of sterrenhemel in de kinderkamer?",
+        "Een nachtlampje-achtig slingertje brandt vaak de hele nacht. Reken uit wat dat per nacht en per kerst kost.",
+        "kinderkamer",
+        "Zet de uren op de nacht, bijvoorbeeld 10. Led kost dan nog steeds maar centen.",
+    ),
+    "kerstverlichting-carport": (
+        "Wat kost kerstverlichting onder de carport of overkapping aan stroom?",
+        "Wat kost kerstverlichting onder carport of overkapping?",
+        "Een lichtgordijn of snoeren onder de carport zijn snel een paar watt per meter. Reken uit wat het per avond kost.",
+        "carport",
+        "Vul het aantal snoeren in. Met een schemerschakelaar brandt het alleen als het donker is.",
+    ),
+    "kerstverlichting-schoorsteenmantel": (
+        "Wat kosten lichtjes op de schoorsteenmantel of vensterbank aan stroom?",
+        "Wat kosten lichtjes op de mantel of in de vensterbank?",
+        "Een kleine ketting op de schoorsteenmantel of in het raam staat vaak de hele dag aan. Reken uit wat dat kost.",
+        "schoorsteenmantel",
+        "Vul het aantal kettingen in. Op batterij kost het geen stroom, maar wel batterijen.",
     ),
     "led-of-gloeilamp": (
         "Kerstverlichting: led of gloeilampjes, wat scheelt het in euro's?",
