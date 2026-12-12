@@ -198,6 +198,26 @@ SOORTEN: dict[str, tuple[str, int, str]] = {
         4,
         "Een kleine lichtketting op de mantel of in de vensterbank trekt 2 tot 6 watt.",
     ),
+    "veranda": (
+        "Kerstverlichting op de veranda of onder het terrasdak (led)",
+        10,
+        "Een paar led-snoeren of een lichtgordijn onder een veranda trekken samen ongeveer 6 tot 15 watt.",
+    ),
+    "voortuinheg": (
+        "Lichtsnoer door de heg of struiken in de voortuin (led, 10 meter)",
+        8,
+        "Een led-snoer van 10 meter door een heg of struik trekt ongeveer 5 tot 12 watt.",
+    ),
+    "tuinboom": (
+        "Verlichte boom in de tuin (led-lichtnet of snoeren)",
+        20,
+        "Een boom met een lichtnet of een paar snoeren trekt ongeveer 10 tot 40 watt, afhankelijk van de grootte.",
+    ),
+    "garagedeur": (
+        "Kerstverlichting rond de garagedeur of oprit (led)",
+        10,
+        "Een snoer of twee rond garagedeur of oprit trekt samen ongeveer 6 tot 15 watt.",
+    ),
 }
 
 # slug -> (titel, kop, beschrijving, soort of "" voor het hele huis, uitleg)
@@ -460,6 +480,34 @@ PAGINAS: dict[str, tuple[str, str, str, str, str]] = {
         "Een kleine ketting op de schoorsteenmantel of in het raam staat vaak de hele dag aan. Reken uit wat dat kost.",
         "schoorsteenmantel",
         "Vul het aantal kettingen in. Op batterij kost het geen stroom, maar wel batterijen.",
+    ),
+    "kerstverlichting-veranda": (
+        "Wat kost kerstverlichting op de veranda of onder het terrasdak aan stroom?",
+        "Wat kost kerstverlichting op de veranda?",
+        "Onder een veranda brandt het licht vaak elke avond, ook als je er zit. Reken uit wat het per avond en per kerst kost.",
+        "veranda",
+        "Vul het aantal snoeren in. Zit je er elke avond, reken dan met 5 tot 6 uur.",
+    ),
+    "kerstverlichting-voortuin-heg": (
+        "Wat kost een lichtsnoer door de heg of struiken in de voortuin aan stroom?",
+        "Wat kost een lichtsnoer door de heg in de voortuin?",
+        "Een snoer door de voortuinheg is vanaf de straat te zien. Reken uit wat het per avond en per kerst kost.",
+        "voortuinheg",
+        "Vul het aantal snoeren in. Een snoer van 10 meter in led zit rond 8 watt.",
+    ),
+    "kerstverlichting-boom-in-de-tuin": (
+        "Wat kost een verlichte boom in de tuin aan stroom?",
+        "Wat kost een verlichte boom in de tuin?",
+        "Een boom met lichtnet of snoeren trekt meer dan een kerstboom binnen. Reken uit wat het per avond en per kerst kost.",
+        "tuinboom",
+        "Een grote boom heeft al snel twee tot drie snoeren nodig; vul dat aantal in.",
+    ),
+    "kerstverlichting-garagedeur": (
+        "Wat kost kerstverlichting rond de garagedeur of oprit aan stroom?",
+        "Wat kost kerstverlichting rond de garagedeur of oprit?",
+        "Licht langs de oprit brandt meestal van schemer tot bedtijd. Reken uit wat dat per avond en per kerst kost.",
+        "garagedeur",
+        "Vul het aantal snoeren in. Met een schemerschakelaar brandt het alleen als het donker is.",
     ),
     "led-of-gloeilamp": (
         "Kerstverlichting: led of gloeilampjes, wat scheelt het in euro's?",
