@@ -98,6 +98,8 @@ footer{max-width:640px;margin:0 auto;padding:0 16px 40px;color:var(--zacht);font
     div.querySelector("b").textContent = s.naam;
     div.querySelector(".sub").textContent = s.uitleg;
     var ins = div.querySelectorAll("input");
+    ins[0].setAttribute("aria-label", "Aantal " + s.naam);
+    ins[1].setAttribute("aria-label", "Watt per stuk, " + s.naam);
     ins[0].value = q.has("a_" + k) ? q.get("a_" + k) : a;
     ins[1].value = q.has("w_" + k) ? q.get("w_" + k) : s.watt;
     rijen.appendChild(div);
