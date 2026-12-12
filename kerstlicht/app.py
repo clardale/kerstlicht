@@ -218,6 +218,26 @@ SOORTEN: dict[str, tuple[str, int, str]] = {
         10,
         "Een snoer of twee rond garagedeur of oprit trekt samen ongeveer 6 tot 15 watt.",
     ),
+    "woonkamer": (
+        "Kerstverlichting in de woonkamer (led, boom en raamsnoeren)",
+        20,
+        "Een woonkamer met kerstboom, raamsnoer en een paar lichtjes op de kast trekt samen ongeveer 15 tot 30 watt.",
+    ),
+    "slaapkamer": (
+        "Sfeerverlichting in de slaapkamer (led, 2 snoeren)",
+        4,
+        "Een led-snoer boven het bed of voor het raam trekt 2 tot 6 watt en brandt meestal alleen in de avond.",
+    ),
+    "vensterbank": (
+        "Lichtjes op de vensterbank (led, 3 stuks)",
+        3,
+        "Een paar ledkaarsjes of een klein snoer op de vensterbank trekt samen 1 tot 5 watt.",
+    ),
+    "pergola": (
+        "Kerstverlichting onder pergola of overkapping (led, 2 snoeren)",
+        10,
+        "Twee led-snoeren onder een pergola of overkapping trekken samen ongeveer 6 tot 14 watt.",
+    ),
 }
 
 # slug -> (titel, kop, beschrijving, soort of "" voor het hele huis, uitleg)
@@ -508,6 +528,34 @@ PAGINAS: dict[str, tuple[str, str, str, str, str]] = {
         "Licht langs de oprit brandt meestal van schemer tot bedtijd. Reken uit wat dat per avond en per kerst kost.",
         "garagedeur",
         "Vul het aantal snoeren in. Met een schemerschakelaar brandt het alleen als het donker is.",
+    ),
+    "kerstverlichting-woonkamer": (
+        "Wat kost kerstverlichting in de woonkamer aan stroom?",
+        "Wat kost kerstverlichting in de woonkamer?",
+        "Boom, raamsnoer en lichtjes op de kast: reken uit wat het samen per avond en per kerst kost.",
+        "woonkamer",
+        "Tel alles op wat in de kamer brandt; led kost per snoer maar een paar cent per avond.",
+    ),
+    "kerstverlichting-slaapkamer": (
+        "Wat kost kerstverlichting in de slaapkamer aan stroom?",
+        "Wat kost kerstverlichting in de slaapkamer?",
+        "Een snoer boven het bed brandt vaak tot het slapen gaan. Reken uit wat dat per avond en per kerst kost.",
+        "slaapkamer",
+        "Led-snoeren in de slaapkamer kosten bijna niets; vul in hoeveel uur je ze laat branden.",
+    ),
+    "kerstverlichting-vensterbank": (
+        "Wat kosten lichtjes op de vensterbank aan stroom?",
+        "Wat kosten lichtjes op de vensterbank?",
+        "Ledkaarsjes en een klein snoer in het raam: reken uit wat ze per avond en per kerst kosten.",
+        "vensterbank",
+        "Een paar ledlichtjes zijn goedkoop; vul het aantal en de uren in.",
+    ),
+    "kerstverlichting-pergola": (
+        "Wat kost kerstverlichting onder de pergola of overkapping aan stroom?",
+        "Wat kost kerstverlichting onder de pergola of overkapping?",
+        "Snoeren onder een overkapping branden vaak de hele avond. Reken uit wat dat per avond en per kerst kost.",
+        "pergola",
+        "Vul het aantal snoeren in; met een schemerschakelaar brandt het alleen als het donker is.",
     ),
     "led-of-gloeilamp": (
         "Kerstverlichting: led of gloeilampjes, wat scheelt het in euro's?",
