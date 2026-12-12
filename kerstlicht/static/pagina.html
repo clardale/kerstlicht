@@ -68,6 +68,7 @@ footer{max-width:640px;margin:0 auto;padding:0 16px 40px;color:var(--zacht);font
 <p class="klein">@UITLEG@ De stroomprijs van 30 cent per kWh is een aanname (een gangbaar tarief inclusief btw): pas hem aan naar je eigen contract.</p>
 <div class="kaart"><table id="tabel"></table></div>
 <p id="tip" class="klein"></p>
+<p id="terug" class="klein" hidden></p>
 <div class="acties">
 <button id="deel" type="button">Deel deze berekening</button>
 <a class="knop stil" href="/kerstlicht.ics">Zet herinneringen in je agenda</a>
@@ -75,7 +76,7 @@ footer{max-width:640px;margin:0 auto;padding:0 16px 40px;color:var(--zacht);font
 <h2>Meer rekenhulpen</h2>
 <ul class="links">@ANDERE@</ul>
 </main>
-<footer>Kerstlicht is een gratis rekenhulp van Clardale, gemaakt en onderhouden door AI. De wattages zijn richtwaarden: het getal op je eigen verpakking gaat voor. Er wordt niets opgeslagen.</footer>
+<footer>Kerstlicht is een gratis rekenhulp van Clardale, gemaakt en onderhouden door AI. De wattages zijn richtwaarden: het getal op je eigen verpakking gaat voor. Je invoer blijft alleen in je eigen browser bewaard, zodat je terug kunt komen; wij slaan niets op.</footer>
 <script src="/soorten.js"></script>
 <script>
 (function () {
@@ -101,6 +102,36 @@ footer{max-width:640px;margin:0 auto;padding:0 16px 40px;color:var(--zacht);font
     rijen.appendChild(div);
   });
   ["uren", "dagen", "prijs"].forEach(function (id) { if (q.has(id)) document.getElementById(id).value = q.get(id); });
+  var BEWAAR = "kerstlicht-mijn-" + (ALLEEN || "alles");
+  var bewaard = null;
+  try { bewaard = JSON.parse(localStorage.getItem(BEWAAR) || "null"); } catch (e) {}
+  if (bewaard && !q.toString()) {
+    zichtbaar.forEach(function (k) {
+      var b = bewaard.r && bewaard.r[k];
+      if (!b) return;
+      rijen.querySelector('[data-k="' + k + '"][data-w="a"]').value = b[0];
+      rijen.querySelector('[data-k="' + k + '"][data-w="w"]').value = b[1];
+    });
+    ["uren", "prijs"].forEach(function (id) { if (bewaard[id]) document.getElementById(id).value = bewaard[id]; });
+  }
+  function bewaarEn() {
+    var r = {};
+    zichtbaar.forEach(function (k) {
+      r[k] = [rijen.querySelector('[data-k="' + k + '"][data-w="a"]').value, rijen.querySelector('[data-k="' + k + '"][data-w="w"]').value];
+    });
+    var start = bewaard && bewaard.start ? bewaard.start : new Date().toISOString().slice(0, 10);
+    bewaard = { r: r, uren: document.getElementById("uren").value, prijs: document.getElementById("prijs").value, start: start };
+    try { localStorage.setItem(BEWAAR, JSON.stringify(bewaard)); } catch (e) {}
+  }
+  function terugRegel(dagKosten) {
+    var el = document.getElementById("terug");
+    if (!bewaard || !bewaard.start) return;
+    var dagen = Math.floor((new Date(new Date().toISOString().slice(0, 10)) - new Date(bewaard.start)) / 86400000);
+    if (dagen < 1 || dagKosten <= 0) return;
+    dagen = Math.min(dagen, 60);
+    el.textContent = "Welkom terug. Sinds je eerste berekening, " + dagen + (dagen === 1 ? " dag" : " dagen") + " geleden, kostte jouw verlichting bij deze invoer ongeveer " + eur(dagKosten * dagen) + ". Pas de uren aan als je een timer hebt gezet.";
+    el.hidden = false;
+  }
   function stand() {
     var u = num(document.getElementById("uren").value, 0), d = num(document.getElementById("dagen").value, 0), p = num(document.getElementById("prijs").value, 0);
     var regels = [], totW = 0, kosten = {};
@@ -133,6 +164,7 @@ footer{max-width:640px;margin:0 auto;padding:0 16px 40px;color:var(--zacht);font
     if (u > 6 && totW > 0) tip = "Met een timer van 6 uur in plaats van " + String(u).replace(".", ",") + " uur betaal je " + eur(totW / 1000 * 6 * d * p) + ".";
     else if (totW === 0) tip = "Vul bij minstens één soort een aantal in.";
     document.getElementById("tip").textContent = tip;
+    if (!VERGELIJK) terugRegel(dag);
   }
   function deelLink() {
     var p = new URLSearchParams();
@@ -143,7 +175,7 @@ footer{max-width:640px;margin:0 auto;padding:0 16px 40px;color:var(--zacht);font
     ["uren", "dagen", "prijs"].forEach(function (id) { p.set(id, document.getElementById(id).value); });
     return location.origin + location.pathname + "?" + p.toString();
   }
-  document.getElementById("formulier").addEventListener("input", stand);
+  document.getElementById("formulier").addEventListener("input", function () { stand(); bewaarEn(); });
   document.getElementById("deel").addEventListener("click", function () {
     var tekst = "Zo duur is mijn kerstverlichting: " + document.getElementById("totaal").textContent;
     var url = deelLink();
@@ -152,6 +184,7 @@ footer{max-width:640px;margin:0 auto;padding:0 16px 40px;color:var(--zacht);font
     else { prompt("Kopieer de link", url); }
   });
   stand();
+  if (bewaard === null || !bewaard.start) bewaarEn();
 })();
 </script>
 </body>
