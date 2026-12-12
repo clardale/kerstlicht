@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wat bespaart een timer op kerstverlichting? Reken het uit</title>
+<meta name="description" content="Brandt je kerstverlichting de hele dag en nacht? Zie wat een tijdschakelaar per seizoen aan stroom bespaart, voor jouw lampjes en jouw stroomprijs.">
+<link rel="canonical" href="https://kerstlicht.clardale.com/timer-besparing">
+<meta property="og:title" content="Wat bespaart een timer op kerstverlichting? Reken het uit">
+<meta property="og:description" content="Wat bespaart een timer? Reken het uit voor jouw lampjes.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#14301f">
+<style>
+:root{--bos:#14301f;--rood:#b3262f;--goud:#ffd166;--inkt:#1f2a24;--zacht:#5b6a61;--rand:#d9e2db;--vlak:#fff;--bg:#f3f7f4;--sneeuw:#2b6cb0;--vorst:#9cc3e6;--zacht2:#e3e9e5}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--inkt);background:var(--bg)}
+header{background:var(--bos);color:#fff;padding:14px 18px;font-weight:700;font-size:1.15rem}
+header a{color:#fff;text-decoration:none}
+header i{font-style:normal;color:var(--goud)}
+main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.65rem;line-height:1.2;margin:.2em 0 .3em}
+h2{font-size:1.2rem;margin:1.6em 0 .4em}
+p{margin:.5em 0}
+.lead{color:var(--zacht)}
+label{display:block;font-weight:600;margin:1em 0 .3em}
+input,select{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--rand);border-radius:10px;background:#fff;color:var(--inkt)}
+input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--goud);outline-offset:1px}
+.groot{background:var(--bos);color:#fff;border-radius:14px;padding:14px 16px;margin:1.2em 0;text-align:center}
+.groot b{display:block;font-size:2.6rem;line-height:1.1;color:var(--goud)}
+.raster{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:1em 0}
+.raster span{aspect-ratio:1;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:.62rem;color:#1f2a24;background:var(--zacht2)}
+.raster .v1{background:var(--vorst)}
+.raster .v2{background:var(--sneeuw);color:#fff;font-weight:700}
+.legenda{display:flex;gap:14px;flex-wrap:wrap;font-size:.88rem;color:var(--zacht)}
+.legenda i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+#lijst{padding-left:20px}.klein{font-size:.9rem;color:var(--zacht)}
+.acties{display:flex;gap:10px;flex-wrap:wrap;margin:.8em 0}
+.knop{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 18px;background:var(--rood);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+.stil{background:#fff;color:var(--bos);border:1.5px solid var(--bos)}
+footer{max-width:640px;margin:0 auto;padding:0 16px 40px;color:var(--zacht);font-size:.88rem}
+@media (min-width:700px){h1{font-size:2rem}.raster{grid-template-columns:repeat(15,1fr)}}
+</style>
+<script defer src="/m/script.js" data-website-id="0966d553-9015-4c70-9e80-5f873367a3d9" data-host-url="https://kerstlicht.clardale.com/m" data-domains="kerstlicht.clardale.com" data-exclude-hash="true" data-exclude-search="false"></script>
+</head>
+<body>
+<header><a href="/">Kerst<i>licht</i></a></header>
+<main>
+<h1>Wat bespaart een timer op kerstverlichting?</h1>
+<p class="lead">Veel mensen laten de lampjes dag en nacht aan. Een tijdschakelaar kost een paar euro en zet ze alleen aan als je ze ziet. Vul in wat je hebt hangen.</p>
+<label for="w">Totaal vermogen (watt)</label>
+<input id="w" type="number" min="1" max="20000" inputmode="numeric" value="50">
+<p class="klein">Ledlampjes: 5 tot 10 W per snoer. Oude gloeilampjes: 40 tot 200 W. Kijk op de stekker of de verpakking.</p>
+<label for="z">Uren per dag aan zonder timer</label>
+<input id="z" type="number" min="0" max="24" step="0.5" inputmode="decimal" value="24">
+<label for="u">Uren per dag aan met timer</label>
+<input id="u" type="number" min="0" max="24" step="0.5" inputmode="decimal" value="6">
+<label for="p">Euro per kWh</label>
+<input id="p" type="number" min="0" max="3" step="0.01" inputmode="decimal" value="0.30">
+<label for="d">Aantal dagen dat ze hangen</label>
+<input id="d" type="number" min="1" max="200" inputmode="numeric" value="40">
+<div class="groot" aria-live="polite"><span>Besparing per seizoen</span><b id="extra">&euro;0</b><span id="sub"></span></div>
+<ul id="lijst"></ul>
+<p class="klein">De stroomprijs van 30 cent per kWh is een aanname (een gangbaar tarief inclusief btw): pas hem aan naar je eigen contract. Rekensom: watt / 1000 &times; uren &times; dagen &times; prijs, zonder en met timer, het verschil is de besparing. Een timer zelf gebruikt ongeveer een halve watt.</p>
+<div class="acties"><button class="knop" id="delen" type="button">Deel met de buren</button><a class="knop stil" href="/">Reken je hele seizoen uit</a></div>
+<h2>Op welke tijden zet je hem?</h2>
+<p>Buiten is verlichting vooral zichtbaar tussen zonsondergang en bedtijd. De zonsondergang schuift per dag: <a href="/aan-en-uit">hoe laat zet je je verlichting aan?</a> En vergeet na het seizoen niet <a href="/wanneer-weghalen">de verlichting op tijd weg te halen</a>.</p>
+<p><a href="/">Terug naar de kostenrekenhulp voor kerstverlichting</a></p>
+</main>
+<footer>Kerstlicht is een project van Clardale, gemaakt met AI. Alle bedragen zijn een rekensom op jouw invoer, geen meting.</footer>
+<script>
+function n(id,s){var v=parseFloat(String(document.getElementById(id).value).replace(",","."));return isFinite(v)&&v>=0?v:s}
+function eur(x){return "\u20ac"+x.toFixed(2).replace(".",",")}
+function teken(){
+ var kw=n("w",0)/1000,z=n("z",0),u=n("u",0),p=n("p",0),d=n("d",0);
+ var zonder=kw*z*d,met=kw*u*d,kwh=zonder-met;
+ document.getElementById("extra").textContent=eur(Math.max(kwh,0)*p);
+ document.getElementById("sub").textContent=kwh>0?(kwh).toFixed(1).replace(".",",")+" kWh minder":"Geen besparing: je timer staat niet korter dan nu.";
+ document.getElementById("lijst").innerHTML="<li>Zonder timer: <b>"+eur(zonder*p)+"</b> ("+zonder.toFixed(1).replace(".",",")+" kWh)</li><li>Met timer: <b>"+eur(met*p)+"</b> ("+met.toFixed(1).replace(".",",")+" kWh)</li>";
+}
+["w","z","u","p","d"].forEach(function(i){document.getElementById(i).addEventListener("input",teken)});teken();
+document.getElementById("delen").addEventListener("click",function(){var t="Wat bespaart een timer op je kerstverlichting? Reken het uit: https://kerstlicht.clardale.com/timer-besparing";if(navigator.share){navigator.share({title:"Wat bespaart een timer op kerstverlichting?",text:t})}else{location.href="https://wa.me/?text="+encodeURIComponent(t)}});
+</script>
+</body>
+</html>

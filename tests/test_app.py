@@ -106,3 +106,13 @@ def test_wanneer_weghalen_pagina_en_sitemap() -> None:
     assert antwoord.status_code == 200
     assert "Wanneer haal je de kerstverlichting weg?" in antwoord.text
     assert "/wanneer-weghalen" in klant.get("/sitemap.xml").text
+
+
+def test_timer_besparing_pagina_en_sitemap() -> None:
+    from fastapi.testclient import TestClient
+
+    klant = TestClient(maak_app())
+    antwoord = klant.get("/timer-besparing")
+    assert antwoord.status_code == 200
+    assert "Wat bespaart een timer op kerstverlichting?" in antwoord.text
+    assert "/timer-besparing" in klant.get("/sitemap.xml").text
