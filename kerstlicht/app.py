@@ -123,6 +123,21 @@ SOORTEN: dict[str, tuple[str, int, str]] = {
         12,
         "Een lichtgevend rendier of sneeuwpop van draad met led zit op 8 tot 20 watt, afhankelijk van de grootte.",
     ),
+    "buitenboom": (
+        "Verlichte kerstboom buiten (led, 150 lampjes)",
+        10,
+        "Een kunstboom of struik buiten met 150 tot 300 ledlampjes trekt ongeveer 8 tot 20 watt.",
+    ),
+    "batterij": (
+        "Kerstlichtjes op batterijen (led, 3 AA)",
+        6,
+        "Een batterijsnoer trekt weinig, maar de batterijen kosten geld: reken ongeveer 0,5 watt gelijkwaardig aan stroom plus het verbruik aan batterijen.",
+    ),
+    "dakrand": (
+        "Lichtslinger langs de dakrand of gevel (led, 20 meter)",
+        10,
+        "Twintig meter ledsnoer langs de dakgoot of gevel zit op ongeveer 10 tot 20 watt.",
+    ),
 }
 
 # slug -> (titel, kop, beschrijving, soort of "" voor het hele huis, uitleg)
@@ -280,6 +295,27 @@ PAGINAS: dict[str, tuple[str, str, str, str, str]] = {
         "Lichtsterren, figuurtjes en een lichtsnoer in de vensterbank: elk een paar watt, samen toch een paar euro. Reken uit wat jouw ramen kosten.",
         "raamster",
         "Tel alle ramen mee waar iets brandt. Een raam met één ster is bijna gratis, een hele straatkant vol loopt op.",
+    ),
+    "kerstboom-buiten": (
+        "Wat kost een verlichte kerstboom buiten aan stroom?",
+        "Wat kost een verlichte kerstboom in de tuin aan stroom?",
+        "Een boom met honderden ledlampjes buiten kost per avond weinig. Reken uit wat het per dag en per kerst is.",
+        "buitenboom",
+        "Vul het aantal bomen of struiken in dat je verlicht en zet de uren op wat je echt aan hebt.",
+    ),
+    "kerstlichtjes-op-batterij": (
+        "Wat kosten kerstlichtjes op batterijen? Stroom en batterijen",
+        "Wat kosten kerstlichtjes op batterijen?",
+        "Batterijlichtjes lijken gratis, maar elke set vraagt nieuwe batterijen. Reken uit wat dat in december kost.",
+        "batterij",
+        "Vul het aantal sets in dat je ophangt. Met oplaadbare batterijen of een adapter ben je goedkoper uit.",
+    ),
+    "kerstverlichting-dakrand": (
+        "Wat kost kerstverlichting langs de dakrand of gevel aan stroom?",
+        "Wat kost een lichtslinger langs de dakrand aan stroom?",
+        "Een lange lichtslinger langs dakgoot of gevel is een van de grotere verbruikers van een kersthuis. Reken uit wat het kost.",
+        "dakrand",
+        "Vul het aantal slingers van twintig meter in en kijk wat een uur minder per avond scheelt.",
     ),
     "led-of-gloeilamp": (
         "Kerstverlichting: led of gloeilampjes, wat scheelt het in euro's?",
