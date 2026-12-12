@@ -472,6 +472,9 @@ def _pagina(slug: str) -> str:
         if s != slug
     )
     links += '<li><a href="/aan-en-uit">Hoe laat zet je je verlichting aan?</a></li>'
+    links += (
+        '<li><a href="/wanneer-weghalen">Wanneer haal je de verlichting weg?</a></li>'
+    )
     html = (STATISCH / "pagina.html").read_text(encoding="utf-8")
     vandaag = datetime.now(zonsondergang.AMSTERDAM)
     ondergang = zonsondergang.zonsondergang(vandaag.date())
@@ -541,7 +544,7 @@ def maak_app() -> FastAPI:
     def sitemap() -> Response:
         urls = "".join(
             f"<url><loc>{escape(ADRES)}/{slug}</loc></url>"
-            for slug in [*PAGINAS, "witte-kerst", "aan-en-uit"]
+            for slug in [*PAGINAS, "witte-kerst", "aan-en-uit", "wanneer-weghalen"]
         )
         xml = (
             '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -553,6 +556,13 @@ def maak_app() -> FastAPI:
     def witte_kerst() -> Response:
         return Response(
             (STATISCH / "witte-kerst.html").read_text(encoding="utf-8"),
+            media_type="text/html; charset=utf-8",
+        )
+
+    @app.get("/wanneer-weghalen")
+    def wanneer_weghalen() -> Response:
+        return Response(
+            (STATISCH / "wanneer-weghalen.html").read_text(encoding="utf-8"),
             media_type="text/html; charset=utf-8",
         )
 

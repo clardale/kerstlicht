@@ -96,3 +96,13 @@ def test_zonsondergang_agenda_heeft_een_afspraak_per_dag():
     assert r.headers["content-type"].startswith("text/calendar")
     assert r.text.count("BEGIN:VEVENT") == r.text.count("END:VEVENT") >= 20
     assert "TRIGGER:PT0S" in r.text and r.text.endswith("END:VCALENDAR\r\n")
+
+
+def test_wanneer_weghalen_pagina_en_sitemap() -> None:
+    from fastapi.testclient import TestClient
+
+    klant = TestClient(maak_app())
+    antwoord = klant.get("/wanneer-weghalen")
+    assert antwoord.status_code == 200
+    assert "Wanneer haal je de kerstverlichting weg?" in antwoord.text
+    assert "/wanneer-weghalen" in klant.get("/sitemap.xml").text
