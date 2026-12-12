@@ -138,6 +138,21 @@ SOORTEN: dict[str, tuple[str, int, str]] = {
         10,
         "Twintig meter ledsnoer langs de dakgoot of gevel zit op ongeveer 10 tot 20 watt.",
     ),
+    "kerststal": (
+        "Verlichte kerststal of kerstgroep buiten (led-spots)",
+        12,
+        "Een kerststal met een paar ledspots en een ster zit op ongeveer 8 tot 20 watt.",
+    ),
+    "deurkrans": (
+        "Verlichte krans of slinger om de voordeur (led)",
+        5,
+        "Een krans of deurslinger met 50 tot 100 ledlampjes trekt ongeveer 3 tot 8 watt.",
+    ),
+    "zonnesnoer": (
+        "Lichtsnoer op zonne-energie met stekker als reserve (led)",
+        4,
+        "Een zonnesnoer kost niets zolang de accu vol is; hangt hij in december aan een adapter, dan is het gewoon 2 tot 6 watt.",
+    ),
 }
 
 # slug -> (titel, kop, beschrijving, soort of "" voor het hele huis, uitleg)
@@ -316,6 +331,27 @@ PAGINAS: dict[str, tuple[str, str, str, str, str]] = {
         "Een lange lichtslinger langs dakgoot of gevel is een van de grotere verbruikers van een kersthuis. Reken uit wat het kost.",
         "dakrand",
         "Vul het aantal slingers van twintig meter in en kijk wat een uur minder per avond scheelt.",
+    ),
+    "kerststal-buiten": (
+        "Wat kost een verlichte kerststal buiten aan stroom?",
+        "Wat kost een verlichte kerststal in de tuin aan stroom?",
+        "Een kerststal met ledspots en een ster is zuinig. Reken uit wat het per avond en per kerst kost.",
+        "kerststal",
+        "Vul het aantal stallen of spots in en zet de uren op wat je echt aan hebt.",
+    ),
+    "kerstkrans-voordeur": (
+        "Wat kost een verlichte kerstkrans op de voordeur aan stroom?",
+        "Wat kost een verlichte krans op de voordeur aan stroom?",
+        "Een krans met ledlampjes lijkt niets te kosten en dat klopt bijna. Reken uit hoeveel precies, per dag en per kerst.",
+        "deurkrans",
+        "Vul het aantal kransen of slingers in. Op een timer is de krans alleen aan als je thuis bent.",
+    ),
+    "kerstverlichting-zonne-energie": (
+        "Kerstverlichting op zonne-energie: wat kost het echt?",
+        "Wat kost kerstverlichting op zonne-energie?",
+        "In december geeft de zon weinig. Reken uit wat een zonnesnoer kost als hij toch aan de stekker moet.",
+        "zonnesnoer",
+        "Vul het aantal snoeren in dat je aan de adapter hangt. Zonder adapter kost het niets, maar brandt hij kort.",
     ),
     "led-of-gloeilamp": (
         "Kerstverlichting: led of gloeilampjes, wat scheelt het in euro's?",
