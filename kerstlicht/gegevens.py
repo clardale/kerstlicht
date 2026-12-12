@@ -235,6 +235,26 @@ SOORTEN: dict[str, tuple[str, int, str]] = {
         15,
         "Drie led-snoeren langs de rand en de pergola van een dakterras trekken samen 9 tot 20 watt.",
     ),
+    "eetkamer": (
+        "Kerstverlichting in de eetkamer (led, 2 snoeren)",
+        8,
+        "Een snoer langs de kast en een op de eettafel trekken samen ongeveer 5 tot 10 watt en branden meestal tijdens het eten.",
+    ),
+    "badkamer": (
+        "Kerstverlichting in de badkamer (led, 1 snoer)",
+        4,
+        "Een klein led-snoer bij de spiegel trekt 2 tot 5 watt; kies een snoer dat tegen spatwater kan.",
+    ),
+    "zolder": (
+        "Kerstverlichting op zolder of hobbykamer (led, 2 snoeren)",
+        9,
+        "Twee led-snoeren langs de dakbalken trekken samen 5 tot 12 watt en branden alleen als je er zit.",
+    ),
+    "kraam": (
+        "Kerstverlichting bij een kraam of kerstmarkt (led, 4 snoeren)",
+        24,
+        "Vier led-snoeren rond een kraam trekken samen ongeveer 16 tot 30 watt en branden de hele marktdag.",
+    ),
 }
 
 # slug -> (titel, kop, beschrijving, soort of "" voor het hele huis, uitleg)
@@ -581,6 +601,34 @@ PAGINAS: dict[str, tuple[str, str, str, str, str]] = {
         "Snoeren langs de rand en de pergola van een dakterras: reken uit wat ze per avond en per kerst kosten.",
         "dakterras",
         "Buiten brandt het snoer vaak tot laat; met een schemerschakelaar alleen als het donker is.",
+    ),
+    "kerstverlichting-eetkamer": (
+        "Wat kost kerstverlichting in de eetkamer aan stroom?",
+        "Wat kost kerstverlichting in de eetkamer?",
+        "Een snoer langs de kast en op de eettafel: reken uit wat het per diner en per kerst kost.",
+        "eetkamer",
+        "Het licht brandt vooral tijdens het eten; vul in hoeveel uur je het aan hebt.",
+    ),
+    "kerstverlichting-badkamer": (
+        "Wat kost kerstverlichting in de badkamer aan stroom?",
+        "Wat kost kerstverlichting in de badkamer?",
+        "Een klein snoer bij de spiegel kost bijna niets: reken het uit per avond en per kerst.",
+        "badkamer",
+        "Gebruik in de badkamer alleen verlichting die daarvoor bedoeld is; vul de uren in.",
+    ),
+    "kerstverlichting-zolder": (
+        "Wat kost kerstverlichting op zolder of in de hobbykamer aan stroom?",
+        "Wat kost kerstverlichting op zolder?",
+        "Snoeren langs de dakbalken: reken uit wat ze per avond en per kerst kosten.",
+        "zolder",
+        "Op zolder brandt het licht alleen als je er zit; vul de uren in die bij jou kloppen.",
+    ),
+    "kerstverlichting-kraam": (
+        "Wat kost kerstverlichting bij een kraam of kerstmarkt aan stroom?",
+        "Wat kost kerstverlichting bij een kraam?",
+        "Snoeren rond een kraam branden de hele marktdag: reken uit wat dat per dag en per markt kost.",
+        "kraam",
+        "Zet de uren op de openingstijd van de markt en vul in hoeveel dagen je staat.",
     ),
     "led-of-gloeilamp": (
         "Kerstverlichting: led of gloeilampjes, wat scheelt het in euro's?",
