@@ -155,3 +155,14 @@ def test_feed_is_atom_met_een_bericht_per_dag():
     assert "<entry>" in r.text and "Kerstlicht vandaag aan om" in r.text
     assert "https://kerstlicht.clardale.com/" in r.text
     assert 'href="/feed.xml"' in klant.get("/").text
+
+
+def test_nacht_aan_pagina_en_sitemap() -> None:
+    from fastapi.testclient import TestClient
+
+    klant = TestClient(maak_app())
+    antwoord = klant.get("/nacht-aan")
+    assert antwoord.status_code == 200
+    assert "de hele nacht aan" in antwoord.text
+    assert "<table" in antwoord.text
+    assert "/nacht-aan" in klant.get("/sitemap.xml").text

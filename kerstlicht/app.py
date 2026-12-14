@@ -80,6 +80,7 @@ def _pagina(slug: str) -> str:
         '<li><a href="/wanneer-weghalen">Wanneer haal je de verlichting weg?</a></li>'
     )
     links += '<li><a href="/timer-besparing">Wat bespaart een timer?</a></li>'
+    links += '<li><a href="/nacht-aan">Wat kost de hele nacht aan?</a></li>'
     links += (
         '<li><a href="/kerstboom-lampjes">Hoeveel lampjes voor een kerstboom?</a></li>'
     )
@@ -167,6 +168,7 @@ def maak_app() -> FastAPI:
                 "aan-en-uit",
                 "wanneer-weghalen",
                 "timer-besparing",
+                "nacht-aan",
                 "kerstboom-lampjes",
                 "snoeren-koppelen",
                 "teller",
@@ -196,6 +198,13 @@ def maak_app() -> FastAPI:
     def timer_besparing() -> Response:
         return Response(
             (STATISCH / "timer-besparing.html").read_text(encoding="utf-8"),
+            media_type="text/html; charset=utf-8",
+        )
+
+    @app.get("/nacht-aan")
+    def nacht_aan() -> Response:
+        return Response(
+            (STATISCH / "nacht-aan.html").read_text(encoding="utf-8"),
             media_type="text/html; charset=utf-8",
         )
 
