@@ -166,3 +166,16 @@ def test_nacht_aan_pagina_en_sitemap() -> None:
     assert "de hele nacht aan" in antwoord.text
     assert "<table" in antwoord.text
     assert "/nacht-aan" in klant.get("/sitemap.xml").text
+
+
+def test_kopjes_hebben_broodkruimels():
+    import json
+    import re
+    from pathlib import Path
+
+    for pad in (Path(__file__).parent.parent / "kerstlicht" / "static").glob("*.html"):
+        if pad.name == "pagina.html":
+            continue
+        m = re.search(r'ld\+json">(.*?)</script>', pad.read_text(encoding="utf-8"))
+        assert m, pad.name
+        assert json.loads(m.group(1))["@type"] == "BreadcrumbList"
