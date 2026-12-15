@@ -227,3 +227,11 @@ def test_batterijen_pagina_en_sitemap():
     assert antwoord.status_code == 200
     assert "<h1>" in antwoord.text
     assert "/kerstverlichting-op-batterijen" in klant.get("/sitemap.xml").text
+
+
+def test_dynamisch_contract_pagina_en_sitemap():
+    klant = TestClient(maak_app())
+    antwoord = klant.get("/kerstverlichting-dynamisch-contract")
+    assert antwoord.status_code == 200
+    assert "<h1>" in antwoord.text
+    assert "/kerstverlichting-dynamisch-contract" in klant.get("/sitemap.xml").text
