@@ -89,6 +89,7 @@ def _pagina(slug: str) -> str:
     )
     links += '<li><a href="/hele-huis">Wat kost al je verlichting samen?</a></li>'
     links += '<li><a href="/oud-naar-led-terugverdienen">Oud snoer vervangen door led: wanneer verdien je het terug?</a></li>'
+    links += '<li><a href="/kerstverlichting-zonnepanelen">Kerstverlichting en zonnepanelen: dekt de zon het?</a></li>'
     links += '<li><a href="/teller">Kerstlichtteller: wat heeft het al gekost?</a></li>'
     html = (STATISCH / "pagina.html").read_text(encoding="utf-8")
     vandaag = datetime.now(zonsondergang.AMSTERDAM)
@@ -176,6 +177,7 @@ def maak_app() -> FastAPI:
                 "teller",
                 "hele-huis",
                 "oud-naar-led-terugverdienen",
+                "kerstverlichting-zonnepanelen",
             ]
         )
         xml = (
@@ -237,6 +239,15 @@ def maak_app() -> FastAPI:
     def oud_naar_led() -> Response:
         return Response(
             (STATISCH / "oud-naar-led-terugverdienen.html").read_text(encoding="utf-8"),
+            media_type="text/html; charset=utf-8",
+        )
+
+    @app.get("/kerstverlichting-zonnepanelen")
+    def zonnepanelen() -> Response:
+        return Response(
+            (STATISCH / "kerstverlichting-zonnepanelen.html").read_text(
+                encoding="utf-8"
+            ),
             media_type="text/html; charset=utf-8",
         )
 

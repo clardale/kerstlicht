@@ -195,3 +195,11 @@ def test_oud_naar_led_pagina_en_sitemap():
     assert antwoord.status_code == 200
     assert "<h1>" in antwoord.text
     assert "/oud-naar-led-terugverdienen" in klant.get("/sitemap.xml").text
+
+
+def test_zonnepanelen_pagina_en_sitemap():
+    klant = TestClient(maak_app())
+    antwoord = klant.get("/kerstverlichting-zonnepanelen")
+    assert antwoord.status_code == 200
+    assert "<h1>" in antwoord.text
+    assert "/kerstverlichting-zonnepanelen" in klant.get("/sitemap.xml").text
