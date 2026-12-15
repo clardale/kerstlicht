@@ -219,3 +219,11 @@ def test_opblaasfiguur_pagina_en_sitemap():
     assert antwoord.status_code == 200
     assert "<h1>" in antwoord.text
     assert "/opblaasfiguur-stroomverbruik" in klant.get("/sitemap.xml").text
+
+
+def test_batterijen_pagina_en_sitemap():
+    klant = TestClient(maak_app())
+    antwoord = klant.get("/kerstverlichting-op-batterijen")
+    assert antwoord.status_code == 200
+    assert "<h1>" in antwoord.text
+    assert "/kerstverlichting-op-batterijen" in klant.get("/sitemap.xml").text

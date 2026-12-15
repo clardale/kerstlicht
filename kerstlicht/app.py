@@ -92,6 +92,7 @@ def _pagina(slug: str) -> str:
     links += '<li><a href="/kerstverlichting-zonnepanelen">Kerstverlichting en zonnepanelen: dekt de zon het?</a></li>'
     links += '<li><a href="/kerstverlichting-kosten-per-uur">Wat kost kerstverlichting per uur en per dag?</a></li>'
     links += '<li><a href="/opblaasfiguur-stroomverbruik">Opblaasfiguur: wat kost het aan stroom?</a></li>'
+    links += '<li><a href="/kerstverlichting-op-batterijen">Op batterijen of stekker: wat is goedkoper?</a></li>'
     links += '<li><a href="/teller">Kerstlichtteller: wat heeft het al gekost?</a></li>'
     html = (STATISCH / "pagina.html").read_text(encoding="utf-8")
     vandaag = datetime.now(zonsondergang.AMSTERDAM)
@@ -182,6 +183,7 @@ def maak_app() -> FastAPI:
                 "kerstverlichting-zonnepanelen",
                 "kerstverlichting-kosten-per-uur",
                 "opblaasfiguur-stroomverbruik",
+                "kerstverlichting-op-batterijen",
             ]
         )
         xml = (
@@ -268,6 +270,15 @@ def maak_app() -> FastAPI:
     def opblaasfiguur() -> Response:
         return Response(
             (STATISCH / "opblaasfiguur-stroomverbruik.html").read_text(
+                encoding="utf-8"
+            ),
+            media_type="text/html; charset=utf-8",
+        )
+
+    @app.get("/kerstverlichting-op-batterijen")
+    def op_batterijen() -> Response:
+        return Response(
+            (STATISCH / "kerstverlichting-op-batterijen.html").read_text(
                 encoding="utf-8"
             ),
             media_type="text/html; charset=utf-8",
