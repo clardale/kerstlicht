@@ -187,3 +187,11 @@ def test_hele_huis_pagina_en_sitemap():
     assert antwoord.status_code == 200
     assert "<h1>" in antwoord.text
     assert "/hele-huis" in klant.get("/sitemap.xml").text
+
+
+def test_oud_naar_led_pagina_en_sitemap():
+    klant = TestClient(maak_app())
+    antwoord = klant.get("/oud-naar-led-terugverdienen")
+    assert antwoord.status_code == 200
+    assert "<h1>" in antwoord.text
+    assert "/oud-naar-led-terugverdienen" in klant.get("/sitemap.xml").text
