@@ -211,3 +211,11 @@ def test_kosten_per_uur_pagina_en_sitemap():
     assert antwoord.status_code == 200
     assert "<h1>" in antwoord.text
     assert "/kerstverlichting-kosten-per-uur" in klant.get("/sitemap.xml").text
+
+
+def test_opblaasfiguur_pagina_en_sitemap():
+    klant = TestClient(maak_app())
+    antwoord = klant.get("/opblaasfiguur-stroomverbruik")
+    assert antwoord.status_code == 200
+    assert "<h1>" in antwoord.text
+    assert "/opblaasfiguur-stroomverbruik" in klant.get("/sitemap.xml").text
