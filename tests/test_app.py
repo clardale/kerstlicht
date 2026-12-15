@@ -179,3 +179,11 @@ def test_kopjes_hebben_broodkruimels():
         m = re.search(r'ld\+json">(.*?)</script>', pad.read_text(encoding="utf-8"))
         assert m, pad.name
         assert json.loads(m.group(1))["@type"] == "BreadcrumbList"
+
+
+def test_hele_huis_pagina_en_sitemap():
+    klant = TestClient(maak_app())
+    antwoord = klant.get("/hele-huis")
+    assert antwoord.status_code == 200
+    assert "<h1>" in antwoord.text
+    assert "/hele-huis" in klant.get("/sitemap.xml").text

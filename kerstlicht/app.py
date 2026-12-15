@@ -87,6 +87,7 @@ def _pagina(slug: str) -> str:
     links += (
         '<li><a href="/snoeren-koppelen">Hoeveel snoeren aan één verlengsnoer?</a></li>'
     )
+    links += '<li><a href="/hele-huis">Wat kost al je verlichting samen?</a></li>'
     links += '<li><a href="/teller">Kerstlichtteller: wat heeft het al gekost?</a></li>'
     html = (STATISCH / "pagina.html").read_text(encoding="utf-8")
     vandaag = datetime.now(zonsondergang.AMSTERDAM)
@@ -172,6 +173,7 @@ def maak_app() -> FastAPI:
                 "kerstboom-lampjes",
                 "snoeren-koppelen",
                 "teller",
+                "hele-huis",
             ]
         )
         xml = (
@@ -219,6 +221,13 @@ def maak_app() -> FastAPI:
     def snoeren_koppelen() -> Response:
         return Response(
             (STATISCH / "snoeren-koppelen.html").read_text(encoding="utf-8"),
+            media_type="text/html; charset=utf-8",
+        )
+
+    @app.get("/hele-huis")
+    def hele_huis() -> Response:
+        return Response(
+            (STATISCH / "hele-huis.html").read_text(encoding="utf-8"),
             media_type="text/html; charset=utf-8",
         )
 
