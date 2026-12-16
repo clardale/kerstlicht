@@ -49,6 +49,8 @@ td:last-child{text-align:right;font-weight:700;white-space:nowrap;padding-left:1
 ul.links{padding-left:1.1em}
 footer{max-width:640px;margin:0 auto;padding:0 16px 40px;color:var(--zacht);font-size:.88rem}
 @media (min-width:700px){h1{font-size:2rem}}
+#meer>summary{cursor:pointer;padding:12px 0;font-weight:600;color:var(--groen,#1b5e20)}
+#meer>summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 </style>
 <script defer src="/m/script.js" data-website-id="@UMAMI@" data-host-url="https://kerstlicht.clardale.com/m" data-domains="kerstlicht.clardale.com" data-exclude-hash="true" data-exclude-search="false"></script>
 </head>
@@ -91,7 +93,13 @@ footer{max-width:640px;margin:0 auto;padding:0 16px 40px;color:var(--zacht);font
   var standaard = { ledsnoer: 2, lichtgordijn: 1, kerstboom: 1 };
   function eur(x) { return "€ " + x.toFixed(2).replace(".", ","); }
   function num(v, d) { var x = parseFloat(String(v).replace(",", ".")); return isFinite(x) && x >= 0 ? x : d; }
-  zichtbaar.forEach(function (k) {
+  var HOOFD = 8, meer = null;
+  if (ALLEEN === "" && zichtbaar.length > HOOFD + 2) {
+    meer = document.createElement("details");
+    meer.id = "meer";
+    meer.innerHTML = "<summary>Nog " + (zichtbaar.length - HOOFD) + " soorten verlichting (kerstkrans, ledstrip, lichtbollen, batterij en meer)</summary>";
+  }
+  zichtbaar.forEach(function (k, i) {
     var s = S[k], a = ALLEEN === "" ? (standaard[k] || 0) : 1;
     var div = document.createElement("div");
     div.className = "rij";
@@ -103,8 +111,9 @@ footer{max-width:640px;margin:0 auto;padding:0 16px 40px;color:var(--zacht);font
     ins[1].setAttribute("aria-label", "Watt per stuk, " + s.naam);
     ins[0].value = q.has("a_" + k) ? q.get("a_" + k) : a;
     ins[1].value = q.has("w_" + k) ? q.get("w_" + k) : s.watt;
-    rijen.appendChild(div);
+    (meer && i >= HOOFD ? meer : rijen).appendChild(div);
   });
+  if (meer) rijen.appendChild(meer);
   ["uren", "dagen", "prijs"].forEach(function (id) { if (q.has(id)) document.getElementById(id).value = q.get(id); });
   var BEWAAR = "kerstlicht-mijn-" + (ALLEEN || "alles");
   var bewaard = null;
@@ -117,6 +126,10 @@ footer{max-width:640px;margin:0 auto;padding:0 16px 40px;color:var(--zacht);font
       rijen.querySelector('[data-k="' + k + '"][data-w="w"]').value = b[1];
     });
     ["uren", "prijs"].forEach(function (id) { if (bewaard[id]) document.getElementById(id).value = bewaard[id]; });
+  }
+  if (meer) {
+    var gebruikt = meer.querySelectorAll('[data-w="a"]');
+    for (var j = 0; j < gebruikt.length; j++) if (num(gebruikt[j].value, 0) > 0) meer.open = true;
   }
   function bewaarEn() {
     var r = {};
