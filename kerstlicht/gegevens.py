@@ -255,6 +255,21 @@ SOORTEN: dict[str, tuple[str, int, str]] = {
         24,
         "Vier led-snoeren rond een kraam trekken samen ongeveer 16 tot 30 watt en branden de hele marktdag.",
     ),
+    "caravan": (
+        "Kerstverlichting in een caravan of camper (led, 2 snoeren)",
+        8,
+        "Twee led-snoeren in een caravan trekken samen 5 tot 10 watt; op een 12-voltsaansluiting of stroompaal is dat te verwaarlozen.",
+    ),
+    "klaslokaal": (
+        "Kerstverlichting in een klaslokaal (led, 3 snoeren)",
+        12,
+        "Drie led-snoeren rond bord en ramen zitten samen rond 9 tot 15 watt en branden alleen tijdens de schooluren.",
+    ),
+    "woonboot": (
+        "Kerstverlichting op een woonboot (led, 4 snoeren)",
+        20,
+        "Vier led-snoeren langs reling en dek trekken samen 15 tot 25 watt en branden de hele avond.",
+    ),
 }
 
 # slug -> (titel, kop, beschrijving, soort of "" voor het hele huis, uitleg)
@@ -629,6 +644,27 @@ PAGINAS: dict[str, tuple[str, str, str, str, str]] = {
         "Snoeren rond een kraam branden de hele marktdag: reken uit wat dat per dag en per markt kost.",
         "kraam",
         "Zet de uren op de openingstijd van de markt en vul in hoeveel dagen je staat.",
+    ),
+    "kerstverlichting-caravan": (
+        "Wat kost kerstverlichting in een caravan of camper aan stroom?",
+        "Wat kost kerstverlichting in een caravan of camper?",
+        "Led-snoeren in een caravan of camper kosten per nacht bijna niets. Reken uit wat het kost op de camping of op een stroompaal.",
+        "caravan",
+        "Op een campingstroompaal betaal je vaak per kWh: vul die prijs hieronder in. Op een accu telt elke watt, dus kies led en een timer.",
+    ),
+    "kerstverlichting-klaslokaal": (
+        "Wat kost kerstverlichting in een klaslokaal aan stroom?",
+        "Wat kost kerstverlichting in een klaslokaal?",
+        "Een klas met lichtsnoeren rond het bord en de ramen: reken uit wat het de school per dag en per december kost.",
+        "klaslokaal",
+        "Zet de uren op de schooldag, ongeveer 7, en tel alleen de dagen dat er les is. Uit bij het naar huis gaan scheelt veel.",
+    ),
+    "kerstverlichting-woonboot": (
+        "Wat kost kerstverlichting op een woonboot aan stroom?",
+        "Wat kost kerstverlichting op een woonboot?",
+        "Lichtsnoeren langs reling en dek van een woonboot branden de hele avond. Reken uit wat dat per dag en per kerst kost.",
+        "woonboot",
+        "Op een woonboot hangt vaak veel licht buiten en op het water. Zet de uren op de echte avonden en pas de stroomprijs aan.",
     ),
     "led-of-gloeilamp": (
         "Kerstverlichting: led of gloeilampjes, wat scheelt het in euro's?",
