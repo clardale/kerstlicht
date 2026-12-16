@@ -270,6 +270,21 @@ SOORTEN: dict[str, tuple[str, int, str]] = {
         20,
         "Vier led-snoeren langs reling en dek trekken samen 15 tot 25 watt en branden de hele avond.",
     ),
+    "kerk": (
+        "Kerstverlichting in een kerk of kerkzaal (led, 6 snoeren)",
+        36,
+        "Zes led-snoeren rond kerststal, pilaren en ramen trekken samen 25 tot 45 watt en branden tijdens diensten en concerten.",
+    ),
+    "cafe": (
+        "Kerstverlichting in een café of restaurant (led, 5 snoeren)",
+        30,
+        "Vijf led-snoeren langs bar, ramen en plafond trekken samen 20 tot 40 watt en branden de hele openingstijd.",
+    ),
+    "zorghuis": (
+        "Kerstverlichting in een verzorgingshuis (led, 8 snoeren)",
+        48,
+        "Acht led-snoeren in de huiskamer en gang trekken samen 30 tot 60 watt en branden de hele dag tot het slapengaan.",
+    ),
 }
 
 # slug -> (titel, kop, beschrijving, soort of "" voor het hele huis, uitleg)
@@ -665,6 +680,27 @@ PAGINAS: dict[str, tuple[str, str, str, str, str]] = {
         "Lichtsnoeren langs reling en dek van een woonboot branden de hele avond. Reken uit wat dat per dag en per kerst kost.",
         "woonboot",
         "Op een woonboot hangt vaak veel licht buiten en op het water. Zet de uren op de echte avonden en pas de stroomprijs aan.",
+    ),
+    "kerstverlichting-kerk": (
+        "Wat kost kerstverlichting in een kerk of kerkzaal aan stroom?",
+        "Wat kost kerstverlichting in een kerk?",
+        "Snoeren rond kerststal, pilaren en ramen: reken uit wat de verlichting de kerk per dienst en per december kost.",
+        "kerk",
+        "Tel alleen de uren van diensten, concerten en open kerk. Kerkelijke stroom is vaak zakelijk: vul je eigen kWh-prijs in.",
+    ),
+    "kerstverlichting-cafe": (
+        "Wat kost kerstverlichting in een café of restaurant aan stroom?",
+        "Wat kost kerstverlichting in een café of restaurant?",
+        "Lichtsnoeren langs bar en ramen branden de hele openingstijd. Reken uit wat dat per avond en per december kost.",
+        "cafe",
+        "Zet de uren op je openingstijd en vul de zakelijke kWh-prijs van je contract in; een timer voorkomt dat het na sluiten blijft branden.",
+    ),
+    "kerstverlichting-verzorgingshuis": (
+        "Wat kost kerstverlichting in een verzorgingshuis aan stroom?",
+        "Wat kost kerstverlichting in een verzorgingshuis?",
+        "Gezellige verlichting in huiskamer en gang kost per dag weinig. Reken uit wat het de afdeling in december kost.",
+        "zorghuis",
+        "Het licht brandt vaak van de ochtend tot het slapengaan: vul die uren in en zie wat led de afdeling per dag kost.",
     ),
     "led-of-gloeilamp": (
         "Kerstverlichting: led of gloeilampjes, wat scheelt het in euro's?",
