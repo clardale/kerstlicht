@@ -235,3 +235,14 @@ def test_dynamisch_contract_pagina_en_sitemap():
     assert antwoord.status_code == 200
     assert "<h1>" in antwoord.text
     assert "/kerstverlichting-dynamisch-contract" in klant.get("/sitemap.xml").text
+
+
+def test_doet_het_niet_pagina_en_sitemap() -> None:
+    from fastapi.testclient import TestClient
+
+    klant = TestClient(maak_app())
+    antwoord = klant.get("/kerstverlichting-doet-het-niet")
+    assert antwoord.status_code == 200
+    assert "Kerstverlichting doet het niet of half" in antwoord.text
+    assert "/kerstverlichting-doet-het-niet" in klant.get("/sitemap.xml").text
+    assert "/kerstverlichting-doet-het-niet" in klant.get("/").text
