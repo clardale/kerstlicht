@@ -300,6 +300,21 @@ SOORTEN: dict[str, tuple[str, int, str]] = {
         18,
         "Drie led-snoeren langs raam en speelhoek trekken samen 10 tot 25 watt en branden tijdens de opvanguren.",
     ),
+    "kapsalon": (
+        "Kerstverlichting in een kapsalon (led, 3 snoeren)",
+        18,
+        "Drie led-snoeren langs spiegels, etalage en balie trekken samen 10 tot 25 watt en branden tijdens openingstijd.",
+    ),
+    "bakkerij": (
+        "Kerstverlichting in een bakkerij of banketwinkel (led, 4 snoeren)",
+        24,
+        "Vier led-snoeren langs toonbank, vitrine en etalage trekken samen 15 tot 30 watt en branden de hele openingstijd, ook in de vroege ochtend.",
+    ),
+    "praktijk": (
+        "Kerstverlichting in een wachtkamer of praktijk (led, 2 snoeren)",
+        12,
+        "Twee led-snoeren in de wachtkamer trekken samen 8 tot 16 watt en branden tijdens spreekuur.",
+    ),
 }
 
 # slug -> (titel, kop, beschrijving, soort of "" voor het hele huis, uitleg)
@@ -653,6 +668,27 @@ PAGINAS: dict[str, tuple[str, str, str, str, str]] = {
         "Een paar led-snoeren in de speelhoek kosten per dag weinig. Reken uit wat het de opvang in december kost.",
         "kinderopvang",
         "Zet de uren op de opvangtijden en vul je eigen kWh-prijs in; led blijft koel en zuinig.",
+    ),
+    "kerstverlichting-kapsalon": (
+        "Wat kost kerstverlichting in een kapsalon aan stroom?",
+        "Wat kost kerstverlichting in een kapsalon?",
+        "Een paar led-snoeren bij spiegels en etalage kosten per dag een paar cent. Reken uit wat het je salon in december kost.",
+        "kapsalon",
+        "Zet de uren op je openingstijd en vul de zakelijke kWh-prijs van je contract in; een stekkertimer zet het na sluiten uit.",
+    ),
+    "kerstverlichting-bakkerij": (
+        "Wat kost kerstverlichting in een bakkerij of banketwinkel aan stroom?",
+        "Wat kost kerstverlichting in een bakkerij?",
+        "Licht langs toonbank en etalage brandt vaak van de vroege ochtend tot sluiting. Reken uit wat dat per dag en per december kost.",
+        "bakkerij",
+        "Een bakker staat vroeg op: tel de uren vanaf het opendoen van de winkel en vul je zakelijke kWh-prijs in.",
+    ),
+    "kerstverlichting-wachtkamer": (
+        "Wat kost kerstverlichting in een wachtkamer of praktijk aan stroom?",
+        "Wat kost kerstverlichting in een wachtkamer?",
+        "Twee led-snoeren maken een wachtkamer gezelliger en kosten bijna niets. Reken uit wat ze de praktijk in december kosten.",
+        "praktijk",
+        "Zet de uren op je spreekuren en vul je kWh-prijs in; led blijft koel en past in een rustige ruimte.",
     ),
     "led-of-gloeilamp": (
         "Kerstverlichting: led of gloeilampjes, wat scheelt het in euro's?",
