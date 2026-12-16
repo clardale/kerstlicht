@@ -15,12 +15,12 @@ SITES = (
 def blok(kop: str = "Meer voor de feestdagen") -> str:
     """De lijst met de andere feestdagensites en de datapagina op clardale.com."""
     regels = [
-        f'<li style="margin:0 0 8px"><a href="https://{s}.clardale.com/?van={ZELF}"><b>{n}</b> {w}</a></li>'
+        f'<li style="margin:0 0 8px"><a href="https://{s}.clardale.com/?van={ZELF}" rel="nofollow"><b>{n}</b> {w}</a></li>'
         for s, n, w in SITES
         if s != ZELF
     ]
     regels.append(
-        f'<li style="margin:0 0 8px"><a href="https://clardale.com/december/?van={ZELF}"><b>Wat moet je regelen tot 4 januari?</b> De data van oud en nieuw op een rij</a></li>'
+        f'<li style="margin:0 0 8px"><a href="https://clardale.com/december/?van={ZELF}" rel="nofollow"><b>Wat moet je regelen tot 4 januari?</b> De data van oud en nieuw op een rij</a></li>'
     )
     return (
         f'<nav class="feestdagen" aria-label="{kop}" style="max-width:640px;margin:24px auto 0;padding:0 16px;font:inherit">'
