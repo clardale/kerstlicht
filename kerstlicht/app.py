@@ -96,6 +96,7 @@ def _pagina(slug: str) -> str:
     links += '<li><a href="/kerstverlichting-zonnepanelen">Kerstverlichting en zonnepanelen: dekt de zon het?</a></li>'
     links += '<li><a href="/kerstverlichting-kosten-per-uur">Wat kost kerstverlichting per uur en per dag?</a></li>'
     links += '<li><a href="/lichtgordijn-stroomverbruik">Lichtgordijn: wat kost het aan stroom?</a></li>'
+    links += '<li><a href="/kerstverlichting-hoeveel-meter">Hoeveel meter lichtsnoer heb ik nodig?</a></li>'
     links += '<li><a href="/kerstverlichting-aan-als-je-weg-bent">Aan laten als je weg bent: veilig en wat kost het?</a></li>'
     links += '<li><a href="/opblaasfiguur-stroomverbruik">Opblaasfiguur: wat kost het aan stroom?</a></li>'
     links += '<li><a href="/kerstverlichting-op-batterijen">Op batterijen of stekker: wat is goedkoper?</a></li>'
@@ -198,6 +199,7 @@ def maak_app() -> FastAPI:
                 "kerstverlichting-opbergen",
                 "kerstverlichting-veilig",
                 "kerstverlichting-aan-als-je-weg-bent",
+                "kerstverlichting-hoeveel-meter",
             ]
         )
         xml = (
@@ -300,6 +302,15 @@ def maak_app() -> FastAPI:
     def opblaasfiguur() -> Response:
         return Response(
             (STATISCH / "opblaasfiguur-stroomverbruik.html").read_text(
+                encoding="utf-8"
+            ),
+            media_type="text/html; charset=utf-8",
+        )
+
+    @app.get("/kerstverlichting-hoeveel-meter")
+    def hoeveel_meter() -> Response:
+        return Response(
+            (STATISCH / "kerstverlichting-hoeveel-meter.html").read_text(
                 encoding="utf-8"
             ),
             media_type="text/html; charset=utf-8",
