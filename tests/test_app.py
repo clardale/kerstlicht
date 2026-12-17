@@ -262,3 +262,11 @@ def test_terugregel_stopt_bij_driekoningen() -> None:
     html = TestClient(maak_app()).get("/ledsnoer").text
     assert "Het kerstseizoen is voorbij (Driekoningen)" in html
     assert "Math.min(dagen, 60)" not in html
+
+
+def test_pagina_opbergen() -> None:
+    klant = TestClient(maak_app())
+    antwoord = klant.get("/kerstverlichting-opbergen")
+    assert antwoord.status_code == 200
+    assert "<h1>Kerstverlichting opbergen" in antwoord.text
+    assert "/kerstverlichting-opbergen" in klant.get("/sitemap.xml").text

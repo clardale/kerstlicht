@@ -88,6 +88,7 @@ def _pagina(slug: str) -> str:
         '<li><a href="/snoeren-koppelen">Hoeveel snoeren aan één verlengsnoer?</a></li>'
     )
     links += '<li><a href="/kerstverlichting-buiten-ophangen">Kerstverlichting buiten ophangen: wat is veilig?</a></li>'
+    links += '<li><a href="/kerstverlichting-opbergen">Kerstverlichting opbergen zonder knopen</a></li>'
     links += '<li><a href="/kerstverlichting-doet-het-niet">Kerstverlichting doet het niet of half: wat nu?</a></li>'
     links += '<li><a href="/hele-huis">Wat kost al je verlichting samen?</a></li>'
     links += '<li><a href="/oud-naar-led-terugverdienen">Oud snoer vervangen door led: wanneer verdien je het terug?</a></li>'
@@ -190,6 +191,7 @@ def maak_app() -> FastAPI:
                 "kerstverlichting-dynamisch-contract",
                 "kerstverlichting-doet-het-niet",
                 "kerstverlichting-buiten-ophangen",
+                "kerstverlichting-opbergen",
             ]
         )
         xml = (
@@ -314,6 +316,13 @@ def maak_app() -> FastAPI:
             (STATISCH / "kerstverlichting-buiten-ophangen.html").read_text(
                 encoding="utf-8"
             ),
+            media_type="text/html; charset=utf-8",
+        )
+
+    @app.get("/kerstverlichting-opbergen")
+    def opbergen() -> Response:
+        return Response(
+            (STATISCH / "kerstverlichting-opbergen.html").read_text(encoding="utf-8"),
             media_type="text/html; charset=utf-8",
         )
 
