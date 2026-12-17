@@ -145,8 +145,14 @@ footer{max-width:640px;margin:0 auto;padding:0 16px 40px;color:var(--zacht);font
     if (!bewaard || !bewaard.start) return;
     var dagen = Math.floor((new Date(new Date().toISOString().slice(0, 10)) - new Date(bewaard.start)) / 86400000);
     if (dagen < 1 || dagKosten <= 0) return;
-    dagen = Math.min(dagen, 60);
-    el.textContent = "Welkom terug. Sinds je eerste berekening, " + dagen + (dagen === 1 ? " dag" : " dagen") + " geleden, kostte jouw verlichting bij deze invoer ongeveer " + eur(dagKosten * dagen) + ". Pas de uren aan als je een timer hebt gezet.";
+    var st = new Date(bewaard.start), eind = new Date(Date.UTC(st.getUTCFullYear() + (st.getUTCMonth() > 5 ? 1 : 0), 0, 6));
+    var seizoen = Math.max(1, Math.round((eind - st) / 86400000));
+    var voorbij = dagen > seizoen;
+    dagen = Math.min(dagen, seizoen);
+    var zin = dagen + (dagen === 1 ? " dag" : " dagen");
+    el.textContent = voorbij
+      ? "Het kerstseizoen is voorbij (Driekoningen). Vanaf je eerste berekening, " + zin + ", kostte jouw verlichting bij deze invoer ongeveer " + eur(dagKosten * dagen) + ". Stekker eruit scheelt de rest; volgend jaar sta je er sneller op."
+      : "Welkom terug. Sinds je eerste berekening, " + zin + " geleden, kostte jouw verlichting bij deze invoer ongeveer " + eur(dagKosten * dagen) + ". Pas de uren aan als je een timer hebt gezet.";
     el.hidden = false;
   }
   function stand() {
