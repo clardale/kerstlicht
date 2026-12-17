@@ -288,3 +288,12 @@ def test_pagina_lichtgordijn() -> None:
     assert "<h1>Lichtgordijn" in antwoord.text
     assert "/lichtgordijn-stroomverbruik" in klant.get("/sitemap.xml").text
     assert "/lichtgordijn-stroomverbruik" in klant.get("/").text
+
+
+def test_pagina_aan_als_je_weg_bent() -> None:
+    klant = TestClient(maak_app())
+    antwoord = klant.get("/kerstverlichting-aan-als-je-weg-bent")
+    assert antwoord.status_code == 200
+    assert "<h1>Kerstverlichting aan laten" in antwoord.text
+    assert "/kerstverlichting-aan-als-je-weg-bent" in klant.get("/sitemap.xml").text
+    assert "/kerstverlichting-aan-als-je-weg-bent" in klant.get("/").text
