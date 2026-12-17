@@ -324,3 +324,13 @@ def test_pagina_warm_of_koud_wit() -> None:
     assert "<h1>Warm wit of koud wit" in antwoord.text
     assert "/kerstverlichting-warm-of-koud-wit" in klant.get("/sitemap.xml").text
     assert "/kerstverlichting-warm-of-koud-wit" in klant.get("/").text
+
+
+def test_adapter_stand_by_pagina_en_sitemap() -> None:
+    from fastapi.testclient import TestClient
+
+    klant = TestClient(maak_app())
+    antwoord = klant.get("/kerstverlichting-adapter-stand-by")
+    assert antwoord.status_code == 200
+    assert "<h1>" in antwoord.text
+    assert "/kerstverlichting-adapter-stand-by" in klant.get("/sitemap.xml").text
