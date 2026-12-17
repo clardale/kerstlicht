@@ -334,3 +334,12 @@ def test_adapter_stand_by_pagina_en_sitemap() -> None:
     assert antwoord.status_code == 200
     assert "<h1>" in antwoord.text
     assert "/kerstverlichting-adapter-stand-by" in klant.get("/sitemap.xml").text
+
+
+def test_pagina_huisdieren():
+    klant = TestClient(maak_app())
+    antwoord = klant.get("/kerstverlichting-huisdieren")
+    assert antwoord.status_code == 200
+    assert "<h1>Kerstverlichting en huisdieren" in antwoord.text
+    assert "/kerstverlichting-huisdieren" in klant.get("/sitemap.xml").text
+    assert "/kerstverlichting-huisdieren" in klant.get("/").text

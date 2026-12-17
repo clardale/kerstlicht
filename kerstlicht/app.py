@@ -90,6 +90,7 @@ def _pagina(slug: str) -> str:
     links += '<li><a href="/kerstverlichting-buiten-ophangen">Kerstverlichting buiten ophangen: wat is veilig?</a></li>'
     links += '<li><a href="/kerstverlichting-opbergen">Kerstverlichting opbergen zonder knopen</a></li>'
     links += '<li><a href="/kerstverlichting-veilig">Kerstverlichting veilig gebruiken: checklist</a></li>'
+    links += '<li><a href="/kerstverlichting-huisdieren">Kerstverlichting en huisdieren: wat is veilig voor kat en hond?</a></li>'
     links += '<li><a href="/kerstverlichting-doet-het-niet">Kerstverlichting doet het niet of half: wat nu?</a></li>'
     links += '<li><a href="/hele-huis">Wat kost al je verlichting samen?</a></li>'
     links += '<li><a href="/oud-naar-led-terugverdienen">Oud snoer vervangen door led: wanneer verdien je het terug?</a></li>'
@@ -201,6 +202,7 @@ def maak_app() -> FastAPI:
                 "kerstverlichting-buiten-ophangen",
                 "kerstverlichting-opbergen",
                 "kerstverlichting-veilig",
+                "kerstverlichting-huisdieren",
                 "kerstverlichting-aan-als-je-weg-bent",
                 "kerstverlichting-hoeveel-meter",
                 "kerstverlichting-warm-of-koud-wit",
@@ -389,6 +391,13 @@ def maak_app() -> FastAPI:
     def opbergen() -> Response:
         return Response(
             (STATISCH / "kerstverlichting-opbergen.html").read_text(encoding="utf-8"),
+            media_type="text/html; charset=utf-8",
+        )
+
+    @app.get("/kerstverlichting-huisdieren")
+    def kerstverlichting_huisdieren() -> Response:
+        return Response(
+            (STATISCH / "kerstverlichting-huisdieren.html").read_text(encoding="utf-8"),
             media_type="text/html; charset=utf-8",
         )
 
