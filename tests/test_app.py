@@ -315,3 +315,12 @@ def test_pagina_huur_appartement() -> None:
     assert "<h1>Kerstverlichting in een huurwoning" in antwoord.text
     assert "/kerstverlichting-huur-appartement" in klant.get("/sitemap.xml").text
     assert "/kerstverlichting-huur-appartement" in klant.get("/").text
+
+
+def test_pagina_warm_of_koud_wit() -> None:
+    klant = TestClient(maak_app())
+    antwoord = klant.get("/kerstverlichting-warm-of-koud-wit")
+    assert antwoord.status_code == 200
+    assert "<h1>Warm wit of koud wit" in antwoord.text
+    assert "/kerstverlichting-warm-of-koud-wit" in klant.get("/sitemap.xml").text
+    assert "/kerstverlichting-warm-of-koud-wit" in klant.get("/").text

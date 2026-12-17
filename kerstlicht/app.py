@@ -102,6 +102,7 @@ def _pagina(slug: str) -> str:
     links += '<li><a href="/opblaasfiguur-stroomverbruik">Opblaasfiguur: wat kost het aan stroom?</a></li>'
     links += '<li><a href="/kerstverlichting-op-batterijen">Op batterijen of stekker: wat is goedkoper?</a></li>'
     links += '<li><a href="/kerstverlichting-dynamisch-contract">Dynamisch contract: wat kost de avondpiek?</a></li>'
+    links += '<li><a href="/kerstverlichting-warm-of-koud-wit">Warm wit of koud wit: welke kleur past bij jou?</a></li>'
     links += '<li><a href="/teller">Kerstlichtteller: wat heeft het al gekost?</a></li>'
     html = (STATISCH / "pagina.html").read_text(encoding="utf-8")
     vandaag = datetime.now(zonsondergang.AMSTERDAM)
@@ -201,6 +202,7 @@ def maak_app() -> FastAPI:
                 "kerstverlichting-veilig",
                 "kerstverlichting-aan-als-je-weg-bent",
                 "kerstverlichting-hoeveel-meter",
+                "kerstverlichting-warm-of-koud-wit",
                 "kerstverlichting-huur-appartement",
             ]
         )
@@ -322,6 +324,15 @@ def maak_app() -> FastAPI:
     def hoeveel_meter() -> Response:
         return Response(
             (STATISCH / "kerstverlichting-hoeveel-meter.html").read_text(
+                encoding="utf-8"
+            ),
+            media_type="text/html; charset=utf-8",
+        )
+
+    @app.get("/kerstverlichting-warm-of-koud-wit")
+    def warm_of_koud_wit() -> Response:
+        return Response(
+            (STATISCH / "kerstverlichting-warm-of-koud-wit.html").read_text(
                 encoding="utf-8"
             ),
             media_type="text/html; charset=utf-8",
