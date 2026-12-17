@@ -306,3 +306,12 @@ def test_pagina_hoeveel_meter() -> None:
     assert "<h1>Hoeveel meter kerstverlichting" in antwoord.text
     assert "/kerstverlichting-hoeveel-meter" in klant.get("/sitemap.xml").text
     assert "/kerstverlichting-hoeveel-meter" in klant.get("/").text
+
+
+def test_pagina_huur_appartement() -> None:
+    klant = TestClient(maak_app())
+    antwoord = klant.get("/kerstverlichting-huur-appartement")
+    assert antwoord.status_code == 200
+    assert "<h1>Kerstverlichting in een huurwoning" in antwoord.text
+    assert "/kerstverlichting-huur-appartement" in klant.get("/sitemap.xml").text
+    assert "/kerstverlichting-huur-appartement" in klant.get("/").text
