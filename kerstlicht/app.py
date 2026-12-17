@@ -95,6 +95,7 @@ def _pagina(slug: str) -> str:
     links += '<li><a href="/oud-naar-led-terugverdienen">Oud snoer vervangen door led: wanneer verdien je het terug?</a></li>'
     links += '<li><a href="/kerstverlichting-zonnepanelen">Kerstverlichting en zonnepanelen: dekt de zon het?</a></li>'
     links += '<li><a href="/kerstverlichting-kosten-per-uur">Wat kost kerstverlichting per uur en per dag?</a></li>'
+    links += '<li><a href="/lichtgordijn-stroomverbruik">Lichtgordijn: wat kost het aan stroom?</a></li>'
     links += '<li><a href="/opblaasfiguur-stroomverbruik">Opblaasfiguur: wat kost het aan stroom?</a></li>'
     links += '<li><a href="/kerstverlichting-op-batterijen">Op batterijen of stekker: wat is goedkoper?</a></li>'
     links += '<li><a href="/kerstverlichting-dynamisch-contract">Dynamisch contract: wat kost de avondpiek?</a></li>'
@@ -188,6 +189,7 @@ def maak_app() -> FastAPI:
                 "kerstverlichting-zonnepanelen",
                 "kerstverlichting-kosten-per-uur",
                 "opblaasfiguur-stroomverbruik",
+                "lichtgordijn-stroomverbruik",
                 "kerstverlichting-op-batterijen",
                 "kerstverlichting-dynamisch-contract",
                 "kerstverlichting-doet-het-niet",
@@ -273,6 +275,13 @@ def maak_app() -> FastAPI:
             (STATISCH / "kerstverlichting-kosten-per-uur.html").read_text(
                 encoding="utf-8"
             ),
+            media_type="text/html; charset=utf-8",
+        )
+
+    @app.get("/lichtgordijn-stroomverbruik")
+    def lichtgordijn() -> Response:
+        return Response(
+            (STATISCH / "lichtgordijn-stroomverbruik.html").read_text(encoding="utf-8"),
             media_type="text/html; charset=utf-8",
         )
 
