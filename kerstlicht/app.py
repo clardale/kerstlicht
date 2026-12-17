@@ -436,4 +436,10 @@ def maak_app() -> FastAPI:
             raise HTTPException(status_code=404)
         return Response(_pagina(slug), media_type="text/html; charset=utf-8")
 
+    # Linkcheckers en uptimemonitors sturen HEAD; zonder dit gaf elke pagina een 405.
+    for route in app.routes:
+        methoden = getattr(route, "methods", None)
+        if methoden and "GET" in methoden:
+            methoden.add("HEAD")
+
     return app
