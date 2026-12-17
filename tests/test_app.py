@@ -246,3 +246,13 @@ def test_doet_het_niet_pagina_en_sitemap() -> None:
     assert "Kerstverlichting doet het niet of half" in antwoord.text
     assert "/kerstverlichting-doet-het-niet" in klant.get("/sitemap.xml").text
     assert "/kerstverlichting-doet-het-niet" in klant.get("/").text
+
+
+def test_buiten_ophangen_pagina_en_sitemap() -> None:
+    from fastapi.testclient import TestClient
+
+    klant = TestClient(maak_app())
+    antwoord = klant.get("/kerstverlichting-buiten-ophangen")
+    assert antwoord.status_code == 200
+    assert "<h1>" in antwoord.text
+    assert "/kerstverlichting-buiten-ophangen" in klant.get("/sitemap.xml").text
