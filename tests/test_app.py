@@ -270,3 +270,12 @@ def test_pagina_opbergen() -> None:
     assert antwoord.status_code == 200
     assert "<h1>Kerstverlichting opbergen" in antwoord.text
     assert "/kerstverlichting-opbergen" in klant.get("/sitemap.xml").text
+
+
+def test_pagina_veilig() -> None:
+    klant = TestClient(maak_app())
+    antwoord = klant.get("/kerstverlichting-veilig")
+    assert antwoord.status_code == 200
+    assert "<h1>Kerstverlichting veilig gebruiken" in antwoord.text
+    assert "/kerstverlichting-veilig" in klant.get("/sitemap.xml").text
+    assert "/kerstverlichting-veilig" in klant.get("/").text
