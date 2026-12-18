@@ -107,6 +107,7 @@ def _pagina(slug: str) -> str:
     links += '<li><a href="/kerstverlichting-adapter-stand-by">Trekt de adapter stroom als de lampjes uit zijn?</a></li>'
     links += '<li><a href="/ip44-kerstverlichting">IP44 kerstverlichting: welke IP-klasse heb je nodig?</a></li>'
     links += '<li><a href="/kerstverlichting-regen-vorst-sneeuw">Regen, vorst en sneeuw: kan de verlichting buiten blijven?</a></li>'
+    links += '<li><a href="/kerstverlichting-oud-en-nieuw">Oud en nieuw: kerstverlichting aan laten of weghalen?</a></li>'
     links += '<li><a href="/kerstverlichting-tot-driekoningen">Laten branden tot Driekoningen: wat kost dat?</a></li>'
     links += '<li><a href="/kerstverlichting-slimme-stekker">Slimme stekker: loont hij voor kerstverlichting?</a></li>'
     links += '<li><a href="/teller">Kerstlichtteller: wat heeft het al gekost?</a></li>'
@@ -215,6 +216,7 @@ def maak_app() -> FastAPI:
                 "ip44-kerstverlichting",
                 "kerstverlichting-regen-vorst-sneeuw",
                 "kerstverlichting-tot-driekoningen",
+                "kerstverlichting-oud-en-nieuw",
                 "kerstverlichting-slimme-stekker",
             ]
         )
@@ -431,6 +433,15 @@ def maak_app() -> FastAPI:
     def tot_driekoningen() -> Response:
         return Response(
             (STATISCH / "kerstverlichting-tot-driekoningen.html").read_text(
+                encoding="utf-8"
+            ),
+            media_type="text/html; charset=utf-8",
+        )
+
+    @app.get("/kerstverlichting-oud-en-nieuw")
+    def oud_en_nieuw() -> Response:
+        return Response(
+            (STATISCH / "kerstverlichting-oud-en-nieuw.html").read_text(
                 encoding="utf-8"
             ),
             media_type="text/html; charset=utf-8",

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kerstverlichting en oud en nieuw: aan laten of weghalen?</title>
+<meta name="description" content="Kerstverlichting aan op oudejaarsavond: wat kost die nacht aan stroom, en moet de verlichting buiten weg vanwege vuurwerk? Reken het uit met je eigen watt.">
+<link rel="canonical" href="https://kerstlicht.clardale.com/kerstverlichting-oud-en-nieuw">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Kerstlicht", "item": "https://kerstlicht.clardale.com/"}, {"@type": "ListItem", "position": 2, "name": "Oud en nieuw", "item": "https://kerstlicht.clardale.com/kerstverlichting-oud-en-nieuw"}]}</script>
+<meta property="og:title" content="Kerstverlichting en oud en nieuw">
+<meta property="og:description" content="Wat kost de nacht en wat doet vuurwerk?">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#14301f">
+<style>
+:root{--bos:#14301f;--rood:#b3262f;--goud:#ffd166;--inkt:#1f2a24;--zacht:#5b6a61;--rand:#d9e2db;--bg:#f3f7f4}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--inkt);background:var(--bg)}
+header{background:var(--bos);color:#fff;padding:14px 18px;font-weight:700;font-size:1.15rem}
+header a{color:#fff;text-decoration:none}
+header i{font-style:normal;color:var(--goud)}
+main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.65rem;line-height:1.2;margin:.2em 0 .3em}
+h2{font-size:1.2rem;margin:1.6em 0 .4em}
+p{margin:.5em 0}
+.lead{color:var(--zacht)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--goud);outline-offset:1px}
+ul.v{list-style:none;padding:0;margin:1em 0}
+ul.v li{background:#fff;border:1.5px solid var(--rand);border-radius:12px;margin:.5em 0}
+ul.v label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;cursor:pointer}
+ul.v input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:var(--bos)}
+ul.v input:checked+span{color:var(--zacht);text-decoration:line-through}
+.voortgang{font-weight:700;color:var(--bos);margin:.6em 0}
+.acties{display:flex;gap:10px;flex-wrap:wrap;margin:.8em 0}
+.knop{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 18px;background:var(--rood);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+.stil{background:#fff;color:var(--bos);border:1.5px solid var(--bos)}
+footer{max-width:640px;margin:0 auto;padding:0 16px 40px;color:var(--zacht);font-size:.88rem}
+@media (min-width:700px){h1{font-size:2rem}}
+.keuze{display:flex;flex-wrap:wrap;gap:8px;margin:.8em 0}.keuze button{font:inherit;border:1.5px solid var(--bos);background:#fff;color:var(--bos);border-radius:12px;padding:10px 14px;cursor:pointer}.keuze button[aria-pressed=true]{background:var(--bos);color:#fff}.uitslag{background:#fff;border:1.5px solid var(--rand);border-left:6px solid var(--goud);border-radius:12px;padding:12px 16px;margin:1em 0}.uitslag b{font-size:1.3rem}table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{border-bottom:1px solid var(--rand);padding:6px 8px;text-align:left}
+.rij{display:flex;flex-wrap:wrap;gap:12px;margin:.8em 0}.rij label{display:flex;flex-direction:column;font-weight:700;font-size:.92rem;gap:4px}.rij input,.rij select{font:inherit;padding:10px;border:1.5px solid var(--bos);border-radius:10px;width:9.5em;background:#fff}.rij select{width:14em}
+</style>
+<script defer src="/m/script.js" data-website-id="0966d553-9015-4c70-9e80-5f873367a3d9" data-host-url="https://kerstlicht.clardale.com/m" data-domains="kerstlicht.clardale.com" data-exclude-hash="true" data-exclude-search="false"></script>
+</head>
+<body>
+<header><a href="/">Kerst<i>licht</i></a></header>
+<main>
+<h1>Kerstverlichting en oud en nieuw: aan laten of weghalen?</h1>
+<p class="lead">Op oudejaarsavond blijft de verlichting bij veel huizen gewoon aan. Wat kost die extra nacht, en wat doet vuurwerk met je lichtsnoeren?</p>
+<div class="rij">
+<label>Vermogen (watt)<input id="w" type="number" min="1" max="5000" value="20" inputmode="decimal"></label>
+<label>Aan van (uur)<input id="v" type="number" min="0" max="23" value="17" inputmode="numeric"></label>
+<label>Tot (uur, na middernacht)<input id="t" type="number" min="0" max="12" value="2" inputmode="numeric"></label>
+<label>Prijs per kWh (euro)<input id="p" type="number" min="0.05" max="1" step="0.01" value="0.28" inputmode="decimal"></label>
+</div>
+<div class="uitslag" id="uitslag" aria-live="polite">Even rekenen...</div>
+<h2>Vuurwerk en verlichting buiten</h2>
+<p>Raketten en siervuurwerk komen op onverwachte plekken terecht. Hang je verlichting aan een balkon, dakrand of boom, haal hem dan voor 31 december weg of trek in elk geval de stekker eruit: een lichtsnoer met een smeulend stuk karton erop is een brandgevaar, en een kapot snoer onder spanning is dat ook. Binnen achter het raam kan alles blijven hangen.</p>
+<h2>Wat zit erin</h2>
+<p>De uitkomst is vermogen keer aantal uren, gedeeld door 1000, keer je prijs per kWh. De 28 cent is een aanname; pas hem aan. Het vermogen staat op de adapter: een ledsnoer van 10 meter is zo'n 5 watt, een lichtgordijn rond de 10 watt, een opblaasfiguur 20 tot 60 watt. Een nacht lang branden kost met ledverlichting maar een paar cent.</p>
+<p>Meer: <a href="/kerstverlichting-tot-driekoningen">laten branden tot Driekoningen</a>, <a href="/wanneer-weghalen">wanneer haal je de verlichting weg</a>, <a href="/kerstverlichting-veilig">veilig ophangen</a> en <a href="/teller">de kerstlichtteller</a>.</p>
+<p><a href="/">Wat kost je verlichting aan stroom?</a></p>
+</main>
+<footer>Kerstlicht is een project van Clardale, gemaakt met AI. De uitkomst is een rekenvoorbeeld met jouw invoer en de genoemde prijs, geen offerte.</footer>
+<script>
+var f=function(x){return x.toFixed(2).replace(".",",")};
+function bereken(){var u=document.getElementById("uitslag"),
+w=+document.getElementById("w").value,v=+document.getElementById("v").value,t=+document.getElementById("t").value,p=+document.getElementById("p").value;
+if(!(w>0&&p>0&&v>=0&&v<24&&t>=0&&t<=12)){u.textContent="Vul een getal in bij watt, uren en prijs.";return}
+var h=(24-v)+t,kwh=w*h/1000;
+u.innerHTML="<b>"+h+" uur</b> aan op oudejaarsavond en nieuwjaarsnacht: <b>"+kwh.toFixed(2).replace(".",",")+" kWh</b>, ongeveer <b>\u20ac "+f(kwh*p)+"</b>.";}
+document.querySelectorAll("input").forEach(function(x){x.addEventListener("input",bereken)});bereken();
+</script>
+</body>
+</html>

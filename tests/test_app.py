@@ -376,3 +376,12 @@ def test_pagina_slimme_stekker() -> None:
     assert antwoord.status_code == 200
     assert "<h1>Slimme stekker voor kerstverlichting" in antwoord.text
     assert "/kerstverlichting-slimme-stekker" in klant.get("/sitemap.xml").text
+
+
+def test_pagina_oud_en_nieuw() -> None:
+    klant = TestClient(maak_app())
+    antwoord = klant.get("/kerstverlichting-oud-en-nieuw")
+    assert antwoord.status_code == 200
+    assert "<h1>Kerstverlichting en oud en nieuw" in antwoord.text
+    assert "/kerstverlichting-oud-en-nieuw" in klant.get("/sitemap.xml").text
+    assert "/kerstverlichting-oud-en-nieuw" in klant.get("/").text
