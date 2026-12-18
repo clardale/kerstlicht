@@ -108,6 +108,7 @@ def _pagina(slug: str) -> str:
     links += '<li><a href="/ip44-kerstverlichting">IP44 kerstverlichting: welke IP-klasse heb je nodig?</a></li>'
     links += '<li><a href="/kerstverlichting-regen-vorst-sneeuw">Regen, vorst en sneeuw: kan de verlichting buiten blijven?</a></li>'
     links += '<li><a href="/kerstverlichting-tot-driekoningen">Laten branden tot Driekoningen: wat kost dat?</a></li>'
+    links += '<li><a href="/kerstverlichting-slimme-stekker">Slimme stekker: loont hij voor kerstverlichting?</a></li>'
     links += '<li><a href="/teller">Kerstlichtteller: wat heeft het al gekost?</a></li>'
     html = (STATISCH / "pagina.html").read_text(encoding="utf-8")
     vandaag = datetime.now(zonsondergang.AMSTERDAM)
@@ -214,6 +215,7 @@ def maak_app() -> FastAPI:
                 "ip44-kerstverlichting",
                 "kerstverlichting-regen-vorst-sneeuw",
                 "kerstverlichting-tot-driekoningen",
+                "kerstverlichting-slimme-stekker",
             ]
         )
         xml = (
@@ -411,6 +413,15 @@ def maak_app() -> FastAPI:
     def regen_vorst_sneeuw() -> Response:
         return Response(
             (STATISCH / "kerstverlichting-regen-vorst-sneeuw.html").read_text(
+                encoding="utf-8"
+            ),
+            media_type="text/html; charset=utf-8",
+        )
+
+    @app.get("/kerstverlichting-slimme-stekker")
+    def slimme_stekker() -> Response:
+        return Response(
+            (STATISCH / "kerstverlichting-slimme-stekker.html").read_text(
                 encoding="utf-8"
             ),
             media_type="text/html; charset=utf-8",

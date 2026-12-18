@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slimme stekker voor kerstverlichting: wat kost hij en wat bespaart hij?</title>
+<meta name="description" content="Loont een slimme wifi-stekker met schema voor je kerstverlichting? Reken uit wat het eigen verbruik kost en wat het schema bespaart.">
+<link rel="canonical" href="https://kerstlicht.clardale.com/kerstverlichting-slimme-stekker">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Kerstlicht", "item": "https://kerstlicht.clardale.com/"}, {"@type": "ListItem", "position": 2, "name": "Slimme stekker", "item": "https://kerstlicht.clardale.com/kerstverlichting-slimme-stekker"}]}</script>
+<meta property="og:title" content="Slimme stekker voor kerstverlichting: loont hij?">
+<meta property="og:description" content="Reken uit wat een schema per saldo bespaart.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#14301f">
+<style>
+:root{--bos:#14301f;--rood:#b3262f;--goud:#ffd166;--inkt:#1f2a24;--zacht:#5b6a61;--rand:#d9e2db;--bg:#f3f7f4}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--inkt);background:var(--bg)}
+header{background:var(--bos);color:#fff;padding:14px 18px;font-weight:700;font-size:1.15rem}
+header a{color:#fff;text-decoration:none}
+header i{font-style:normal;color:var(--goud)}
+main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.65rem;line-height:1.2;margin:.2em 0 .3em}
+h2{font-size:1.2rem;margin:1.6em 0 .4em}
+p{margin:.5em 0}
+.lead{color:var(--zacht)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--goud);outline-offset:1px}
+ul.v{list-style:none;padding:0;margin:1em 0}
+ul.v li{background:#fff;border:1.5px solid var(--rand);border-radius:12px;margin:.5em 0}
+ul.v label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;cursor:pointer}
+ul.v input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:var(--bos)}
+ul.v input:checked+span{color:var(--zacht);text-decoration:line-through}
+.voortgang{font-weight:700;color:var(--bos);margin:.6em 0}
+.acties{display:flex;gap:10px;flex-wrap:wrap;margin:.8em 0}
+.knop{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 18px;background:var(--rood);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+.stil{background:#fff;color:var(--bos);border:1.5px solid var(--bos)}
+footer{max-width:640px;margin:0 auto;padding:0 16px 40px;color:var(--zacht);font-size:.88rem}
+@media (min-width:700px){h1{font-size:2rem}}
+.keuze{display:flex;flex-wrap:wrap;gap:8px;margin:.8em 0}.keuze button{font:inherit;border:1.5px solid var(--bos);background:#fff;color:var(--bos);border-radius:12px;padding:10px 14px;cursor:pointer}.keuze button[aria-pressed=true]{background:var(--bos);color:#fff}.uitslag{background:#fff;border:1.5px solid var(--rand);border-left:6px solid var(--goud);border-radius:12px;padding:12px 16px;margin:1em 0}.uitslag b{font-size:1.3rem}table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{border-bottom:1px solid var(--rand);padding:6px 8px;text-align:left}
+.rij{display:flex;flex-wrap:wrap;gap:12px;margin:.8em 0}.rij label{display:flex;flex-direction:column;font-weight:700;font-size:.92rem;gap:4px}.rij input,.rij select{font:inherit;padding:10px;border:1.5px solid var(--bos);border-radius:10px;width:9.5em;background:#fff}.rij select{width:14em}
+</style>
+<script defer src="/m/script.js" data-website-id="0966d553-9015-4c70-9e80-5f873367a3d9" data-host-url="https://kerstlicht.clardale.com/m" data-domains="kerstlicht.clardale.com" data-exclude-hash="true" data-exclude-search="false"></script>
+</head>
+<body>
+<header><a href="/">Kerst<i>licht</i></a></header>
+<main>
+<h1>Slimme stekker voor kerstverlichting: wat kost hij en wat bespaart hij?</h1>
+<p class="lead">Een wifi-stekker met schema zet de lichtjes op tijd uit, maar verbruikt zelf ook stroom. Vul in wat je hebt en zie wat per saldo overblijft.</p>
+<div class="rij">
+<label>Vermogen lichtjes (watt)<input id="w" type="number" min="1" max="3000" value="20" inputmode="decimal"></label>
+<label>Uren aan zonder schema<input id="a" type="number" min="1" max="24" step="0.5" value="12" inputmode="decimal"></label>
+<label>Uren aan met schema<input id="u" type="number" min="0.5" max="24" step="0.5" value="6" inputmode="decimal"></label>
+<label>Eigen verbruik stekker (watt)<input id="s" type="number" min="0" max="5" step="0.1" value="0.8" inputmode="decimal"></label>
+<label>Prijs per kWh (euro)<input id="p" type="number" min="0.05" max="1" step="0.01" value="0.28" inputmode="decimal"></label>
+<label>Dagen<input id="d" type="number" min="1" max="60" value="20" inputmode="numeric"></label>
+</div>
+<div class="uitslag" id="uitslag" aria-live="polite">Even rekenen...</div>
+<h2>Wat zit erin</h2>
+<p>Een slimme stekker verbruikt dag en nacht zo'n 0,5 tot 1,5 watt voor wifi, ook als de lichtjes uit zijn. Dat is 24 uur per dag, ook de uren dat het schema de lampjes al uit heeft. Bij een ledsnoer van 5 watt eet die stekker dus een groot deel van de besparing op; bij een opblaasfiguur of lichtgordijn van 20 watt of meer loont hij wel. Kijk bij je stekker naar "stand-by verbruik" of meet het met een energiemeter.</p>
+<p>De prijs van 28 cent per kWh is een aanname; pas hem aan naar je eigen contract. De stekker zelf kost vaak 8 tot 15 euro: reken dus ook uit hoeveel seizoenen je er over doet. Een simpele mechanische timer (1 watt of minder) doet vaak hetzelfde voor minder geld, zie <a href="/timer-besparing">wat een timer bespaart</a>.</p>
+<h2>Let op bij het kiezen</h2>
+<p>Controleer dat de stekker het totale vermogen aankan (meestal 2300 watt of 10 ampère) en dat hij geschikt is voor buiten als hij buiten hangt: zie <a href="/ip44-kerstverlichting">IP44 kerstverlichting</a>. Zet het schema liefst op zonsondergang in plaats van een vaste tijd.</p>
+<p>Meer: <a href="/kerstverlichting-adapter-stand-by">stand-by van de adapter</a>, <a href="/kerstverlichting-aan-als-je-weg-bent">verlichting aan als je weg bent</a> en <a href="/teller">de kerstlichtteller</a>.</p>
+<p><a href="/">Wat kost je verlichting aan stroom?</a></p>
+</main>
+<footer>Kerstlicht is een project van Clardale, gemaakt met AI. De uitkomst is een rekenvoorbeeld met jouw invoer en de genoemde prijs, geen offerte.</footer>
+<script>
+var f=function(x){return x.toFixed(2).replace(".",",")};
+function bereken(){var g=function(i){return +document.getElementById(i).value},u=document.getElementById("uitslag");
+var w=g("w"),a=g("a"),h=g("u"),s=g("s"),p=g("p"),d=g("d");
+if(!(w>0&&a>0&&h>0&&p>0&&d>0&&s>=0)){u.textContent="Vul overal een getal in.";return}
+if(h>a){u.textContent="Met schema kunnen de lichtjes niet langer branden dan zonder.";return}
+var zonder=w*a*d/1000*p,met=(w*h*d/1000+s*24*d/1000)*p,bes=zonder-met;
+u.innerHTML="Zonder schema \u20ac "+f(zonder)+", met schema \u20ac "+f(met)+" (waarvan \u20ac "+f(s*24*d/1000*p)+" voor de stekker zelf). "+(bes>0?"Per saldo bespaar je <b>\u20ac "+f(bes)+"</b> in "+d+" dagen.":"Per saldo kost de stekker <b>\u20ac "+f(-bes)+"</b> meer: een mechanische timer past hier beter.")+(bes>0?" Een stekker van \u20ac 10 is terugverdiend na ongeveer "+Math.max(1,Math.ceil(10/(bes/d)))+" dagen.":"");}
+document.querySelectorAll("input,select").forEach(function(x){x.addEventListener("input",bereken)});bereken();
+</script>
+</body>
+</html>

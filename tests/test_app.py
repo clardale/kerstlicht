@@ -368,3 +368,11 @@ def test_pagina_tot_driekoningen() -> None:
     assert antwoord.status_code == 200
     assert "<h1>Kerstverlichting laten branden tot Driekoningen" in antwoord.text
     assert "/kerstverlichting-tot-driekoningen" in klant.get("/sitemap.xml").text
+
+
+def test_pagina_slimme_stekker() -> None:
+    klant = TestClient(maak_app())
+    antwoord = klant.get("/kerstverlichting-slimme-stekker")
+    assert antwoord.status_code == 200
+    assert "<h1>Slimme stekker voor kerstverlichting" in antwoord.text
+    assert "/kerstverlichting-slimme-stekker" in klant.get("/sitemap.xml").text
