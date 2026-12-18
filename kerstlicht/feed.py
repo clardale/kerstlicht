@@ -8,6 +8,12 @@ from kerstlicht import zonsondergang
 ADRES = "https://kerstlicht.clardale.com"
 WATT_SNOER = 5  # een gewone ledsnoer van 10 meter, voor een rekenvoorbeeld
 PRIJS_KWH = 0.28
+IP44_DATUM = date(2026, 12, 18)
+IP44_TITEL = "Kerstverlichting buiten: welke IP-klasse heb je nodig?"
+IP44_TEKST = (
+    "Voor buiten kies je minstens IP44: beschermd tegen spatwater. Zo lees je de twee cijfers op de "
+    "verpakking en zie je welke verlichting in de regen mag hangen."
+)
 
 
 def _bericht(dag: date) -> tuple[str, str, str]:
@@ -42,6 +48,16 @@ def feed(nu: datetime) -> str:
             f"<entry><id>{ADRES}/dag/{d.isoformat()}</id><title>{escape(titel)}</title>"
             f'<link href="{link}"/><updated>{stempel.isoformat()}</updated>'
             f"<summary>{escape(tekst)}</summary></entry>"
+        )
+    if (
+        vandaag >= IP44_DATUM
+    ):  # een vast bericht naast de dagberichten, zodat de pagina ook gepost wordt
+        stempel = datetime.combine(IP44_DATUM, time(9), tzinfo=zonsondergang.AMSTERDAM)
+        items.append(
+            f"<entry><id>{ADRES}/ip44-kerstverlichting</id>"
+            f"<title>{escape(IP44_TITEL)}</title>"
+            f'<link href="{ADRES}/ip44-kerstverlichting"/><updated>{stempel.isoformat()}</updated>'
+            f"<summary>{escape(IP44_TEKST)}</summary></entry>"
         )
     bijgewerkt = datetime.combine(
         kies[0], time(12), tzinfo=zonsondergang.AMSTERDAM
