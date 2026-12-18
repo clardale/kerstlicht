@@ -394,3 +394,12 @@ def test_pagina_verlengsnoer() -> None:
     assert "<h1>Hoeveel kerstverlichting kan aan één verlengsnoer?" in antwoord.text
     assert "/kerstverlichting-verlengsnoer" in klant.get("/sitemap.xml").text
     assert "/kerstverlichting-verlengsnoer" in klant.get("/").text
+
+
+def test_pagina_zonne_energie() -> None:
+    klant = TestClient(maak_app())
+    antwoord = klant.get("/kerstverlichting-op-zonne-energie")
+    assert antwoord.status_code == 200
+    assert "<h1>Zonne-energie kerstverlichting" in antwoord.text
+    assert "/kerstverlichting-op-zonne-energie" in klant.get("/sitemap.xml").text
+    assert "/kerstverlichting-op-zonne-energie" in klant.get("/").text

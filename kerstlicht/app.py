@@ -107,6 +107,7 @@ def _pagina(slug: str) -> str:
     links += '<li><a href="/kerstverlichting-adapter-stand-by">Trekt de adapter stroom als de lampjes uit zijn?</a></li>'
     links += '<li><a href="/ip44-kerstverlichting">IP44 kerstverlichting: welke IP-klasse heb je nodig?</a></li>'
     links += '<li><a href="/kerstverlichting-regen-vorst-sneeuw">Regen, vorst en sneeuw: kan de verlichting buiten blijven?</a></li>'
+    links += '<li><a href="/kerstverlichting-op-zonne-energie">Zonne-energie kerstverlichting: brandt het in december?</a></li>'
     links += '<li><a href="/kerstverlichting-verlengsnoer">Hoeveel kerstverlichting kan aan één verlengsnoer?</a></li>'
     links += '<li><a href="/kerstverlichting-oud-en-nieuw">Oud en nieuw: kerstverlichting aan laten of weghalen?</a></li>'
     links += '<li><a href="/kerstverlichting-tot-driekoningen">Laten branden tot Driekoningen: wat kost dat?</a></li>'
@@ -219,6 +220,7 @@ def maak_app() -> FastAPI:
                 "kerstverlichting-tot-driekoningen",
                 "kerstverlichting-oud-en-nieuw",
                 "kerstverlichting-verlengsnoer",
+                "kerstverlichting-op-zonne-energie",
                 "kerstverlichting-slimme-stekker",
             ]
         )
@@ -435,6 +437,15 @@ def maak_app() -> FastAPI:
     def tot_driekoningen() -> Response:
         return Response(
             (STATISCH / "kerstverlichting-tot-driekoningen.html").read_text(
+                encoding="utf-8"
+            ),
+            media_type="text/html; charset=utf-8",
+        )
+
+    @app.get("/kerstverlichting-op-zonne-energie")
+    def zonne_energie() -> Response:
+        return Response(
+            (STATISCH / "kerstverlichting-op-zonne-energie.html").read_text(
                 encoding="utf-8"
             ),
             media_type="text/html; charset=utf-8",
