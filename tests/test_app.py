@@ -351,3 +351,12 @@ def test_pagina_ip44() -> None:
     assert antwoord.status_code == 200
     assert "<h1>IP44 kerstverlichting" in antwoord.text
     assert "/ip44-kerstverlichting" in klant.get("/sitemap.xml").text
+
+
+def test_pagina_regen_vorst_sneeuw() -> None:
+    klant = TestClient(maak_app())
+    antwoord = klant.get("/kerstverlichting-regen-vorst-sneeuw")
+    assert antwoord.status_code == 200
+    assert "<h1>Kerstverlichting in regen, vorst en sneeuw" in antwoord.text
+    assert "/kerstverlichting-regen-vorst-sneeuw" in klant.get("/sitemap.xml").text
+    assert "/kerstverlichting-regen-vorst-sneeuw" in klant.get("/").text
