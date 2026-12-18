@@ -385,3 +385,12 @@ def test_pagina_oud_en_nieuw() -> None:
     assert "<h1>Kerstverlichting en oud en nieuw" in antwoord.text
     assert "/kerstverlichting-oud-en-nieuw" in klant.get("/sitemap.xml").text
     assert "/kerstverlichting-oud-en-nieuw" in klant.get("/").text
+
+
+def test_pagina_verlengsnoer() -> None:
+    klant = TestClient(maak_app())
+    antwoord = klant.get("/kerstverlichting-verlengsnoer")
+    assert antwoord.status_code == 200
+    assert "<h1>Hoeveel kerstverlichting kan aan één verlengsnoer?" in antwoord.text
+    assert "/kerstverlichting-verlengsnoer" in klant.get("/sitemap.xml").text
+    assert "/kerstverlichting-verlengsnoer" in klant.get("/").text
