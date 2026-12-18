@@ -17,6 +17,12 @@ WEER_TEKST = (
     "Kies het weer en zie wat veilig is: IP44-snoeren mogen blijven, adapters moeten droog, "
     "en sneeuw veeg je niet van het snoer."
 )
+DRIEKONINGEN_DATUM = date(2026, 12, 18)
+DRIEKONINGEN_TITEL = "Kerstverlichting aan tot Driekoningen: wat kost dat?"
+DRIEKONINGEN_TEKST = (
+    "Laat je de lichtjes hangen tot 6 januari? Vul watt en uren in en zie wat de dagen "
+    "vanaf vandaag aan stroom kosten."
+)
 IP44_TITEL = "Kerstverlichting buiten: welke IP-klasse heb je nodig?"
 IP44_TEKST = (
     "Voor buiten kies je minstens IP44: beschermd tegen spatwater. Zo lees je de twee cijfers op de "
@@ -74,6 +80,16 @@ def feed(nu: datetime) -> str:
             f"<title>{escape(WEER_TITEL)}</title>"
             f'<link href="{ADRES}/kerstverlichting-regen-vorst-sneeuw"/><updated>{stempel.isoformat()}</updated>'
             f"<summary>{escape(WEER_TEKST)}</summary></entry>"
+        )
+    if vandaag >= DRIEKONINGEN_DATUM:
+        stempel = datetime.combine(
+            DRIEKONINGEN_DATUM, time(11), tzinfo=zonsondergang.AMSTERDAM
+        )
+        items.append(
+            f"<entry><id>{ADRES}/kerstverlichting-tot-driekoningen</id>"
+            f"<title>{escape(DRIEKONINGEN_TITEL)}</title>"
+            f'<link href="{ADRES}/kerstverlichting-tot-driekoningen"/><updated>{stempel.isoformat()}</updated>'
+            f"<summary>{escape(DRIEKONINGEN_TEKST)}</summary></entry>"
         )
     bijgewerkt = datetime.combine(
         kies[0], time(12), tzinfo=zonsondergang.AMSTERDAM

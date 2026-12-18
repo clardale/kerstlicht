@@ -360,3 +360,11 @@ def test_pagina_regen_vorst_sneeuw() -> None:
     assert "<h1>Kerstverlichting in regen, vorst en sneeuw" in antwoord.text
     assert "/kerstverlichting-regen-vorst-sneeuw" in klant.get("/sitemap.xml").text
     assert "/kerstverlichting-regen-vorst-sneeuw" in klant.get("/").text
+
+
+def test_pagina_tot_driekoningen() -> None:
+    klant = TestClient(maak_app())
+    antwoord = klant.get("/kerstverlichting-tot-driekoningen")
+    assert antwoord.status_code == 200
+    assert "<h1>Kerstverlichting laten branden tot Driekoningen" in antwoord.text
+    assert "/kerstverlichting-tot-driekoningen" in klant.get("/sitemap.xml").text
