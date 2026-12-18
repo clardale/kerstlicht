@@ -343,3 +343,11 @@ def test_pagina_huisdieren():
     assert "<h1>Kerstverlichting en huisdieren" in antwoord.text
     assert "/kerstverlichting-huisdieren" in klant.get("/sitemap.xml").text
     assert "/kerstverlichting-huisdieren" in klant.get("/").text
+
+
+def test_pagina_ip44() -> None:
+    klant = TestClient(maak_app())
+    antwoord = klant.get("/ip44-kerstverlichting")
+    assert antwoord.status_code == 200
+    assert "<h1>IP44 kerstverlichting" in antwoord.text
+    assert "/ip44-kerstverlichting" in klant.get("/sitemap.xml").text
