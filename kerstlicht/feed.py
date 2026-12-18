@@ -9,6 +9,14 @@ ADRES = "https://kerstlicht.clardale.com"
 WATT_SNOER = 5  # een gewone ledsnoer van 10 meter, voor een rekenvoorbeeld
 PRIJS_KWH = 0.28
 IP44_DATUM = date(2026, 12, 18)
+WEER_DATUM = date(2026, 12, 18)
+WEER_TITEL = (
+    "Kerstverlichting in regen, vorst en sneeuw: mag het buiten blijven hangen?"
+)
+WEER_TEKST = (
+    "Kies het weer en zie wat veilig is: IP44-snoeren mogen blijven, adapters moeten droog, "
+    "en sneeuw veeg je niet van het snoer."
+)
 IP44_TITEL = "Kerstverlichting buiten: welke IP-klasse heb je nodig?"
 IP44_TEKST = (
     "Voor buiten kies je minstens IP44: beschermd tegen spatwater. Zo lees je de twee cijfers op de "
@@ -58,6 +66,14 @@ def feed(nu: datetime) -> str:
             f"<title>{escape(IP44_TITEL)}</title>"
             f'<link href="{ADRES}/ip44-kerstverlichting"/><updated>{stempel.isoformat()}</updated>'
             f"<summary>{escape(IP44_TEKST)}</summary></entry>"
+        )
+    if vandaag >= WEER_DATUM:
+        stempel = datetime.combine(WEER_DATUM, time(10), tzinfo=zonsondergang.AMSTERDAM)
+        items.append(
+            f"<entry><id>{ADRES}/kerstverlichting-regen-vorst-sneeuw</id>"
+            f"<title>{escape(WEER_TITEL)}</title>"
+            f'<link href="{ADRES}/kerstverlichting-regen-vorst-sneeuw"/><updated>{stempel.isoformat()}</updated>'
+            f"<summary>{escape(WEER_TEKST)}</summary></entry>"
         )
     bijgewerkt = datetime.combine(
         kies[0], time(12), tzinfo=zonsondergang.AMSTERDAM
