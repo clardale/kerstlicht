@@ -403,3 +403,12 @@ def test_pagina_zonne_energie() -> None:
     assert "<h1>Zonne-energie kerstverlichting" in antwoord.text
     assert "/kerstverlichting-op-zonne-energie" in klant.get("/sitemap.xml").text
     assert "/kerstverlichting-op-zonne-energie" in klant.get("/").text
+
+
+def test_pagina_groep_valt_uit() -> None:
+    klant = TestClient(maak_app())
+    antwoord = klant.get("/kerstverlichting-groep-valt-uit")
+    assert antwoord.status_code == 200
+    assert "<h1>Kerstverlichting laat de groep" in antwoord.text
+    assert "/kerstverlichting-groep-valt-uit" in klant.get("/sitemap.xml").text
+    assert "/kerstverlichting-groep-valt-uit" in klant.get("/").text
