@@ -1,5 +1,7 @@
 # kerstlicht
 
+Lees DESIGN.md voor je iets bouwt dat bezoekers zien.
+
 Wat kost kerstverlichting aan stroom: rekenhulp per soort verlichting. Een proefballon van het bedrijf (Beertie/bedrijf, besluit 0003): echte waarde, geen dunne
 pagina's; telefoon eerst en een echte desktopversie. De bouw, meetdoelen en het meetmoment staan op
 het bord van het bedrijf.
