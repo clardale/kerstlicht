@@ -92,9 +92,15 @@ def test_aftelregel():
 
 
 def test_zonsondergang_agenda_heeft_een_afspraak_per_dag():
+    from datetime import datetime
+
+    from kerstlicht.zonsondergang import AMSTERDAM, dagen
+
     r = klant.get("/zonsondergang.ics")
     assert r.headers["content-type"].startswith("text/calendar")
-    assert r.text.count("BEGIN:VEVENT") == r.text.count("END:VEVENT") >= 20
+    # Het seizoen loopt tot en met 6 januari, dus het aantal dagen krimpt elke dag.
+    aantal = len(dagen(datetime.now(AMSTERDAM).date()))
+    assert r.text.count("BEGIN:VEVENT") == r.text.count("END:VEVENT") == aantal >= 1
     assert "TRIGGER:PT0S" in r.text and r.text.endswith("END:VCALENDAR\r\n")
 
 
