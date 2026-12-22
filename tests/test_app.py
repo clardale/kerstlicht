@@ -18,7 +18,7 @@ def test_elke_pagina_heeft_titel_meetcode_en_geen_open_plaatshouders():
         assert f"<title>{html.escape(titel)}</title>" in r.text
         assert html.escape(kop) in r.text
         assert UMAMI in r.text
-        assert "@" not in r.text.replace("@media", ""), slug
+        assert "@" not in r.text.replace("@media", "").replace("hallo@clardale.com", ""), slug
 
 
 def test_onbekende_pagina_is_404():
@@ -57,7 +57,7 @@ def test_aan_en_uit_toont_zonsondergang_per_dag():
     r = klant.get("/aan-en-uit")
     assert r.status_code == 200
     assert UMAMI in r.text
-    assert "@" not in r.text.replace("@media", "")
+    assert "@" not in r.text.replace("@media", "").replace("hallo@clardale.com", "")
     assert "<tr" in r.text and "uur</td>" in r.text
     assert "/aan-en-uit</loc>" in klant.get("/sitemap.xml").text
 
