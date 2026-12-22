@@ -18,7 +18,9 @@ def test_elke_pagina_heeft_titel_meetcode_en_geen_open_plaatshouders():
         assert f"<title>{html.escape(titel)}</title>" in r.text
         assert html.escape(kop) in r.text
         assert UMAMI in r.text
-        assert "@" not in r.text.replace("@media", "").replace("hallo@clardale.com", ""), slug
+        assert "@" not in r.text.replace("@media", "").replace(
+            "hallo@clardale.com", ""
+        ), slug
 
 
 def test_onbekende_pagina_is_404():
