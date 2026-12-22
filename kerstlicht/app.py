@@ -44,6 +44,12 @@ ICS = (
 )
 
 
+CONTACT = (
+    '<a href="mailto:hallo@clardale.com?subject=Kerstlicht">Fout gezien? Mail ons</a> · '
+    '<a href="https://clardale.com/privacy/" rel="nofollow">Privacy</a>'
+)
+
+
 def aftelregel(dag: date) -> str:
     """Dagelijkse terugkomreden: hoeveel dagen nog tot kerst, of tot Driekoningen als het kerst is geweest."""
     if dag.month == 1 and dag.day == 6:
@@ -134,6 +140,7 @@ def _pagina(slug: str) -> str:
         "@UITLEG@": html_escape(uitleg),
         "@ANDERE@": links,
         "<footer>": feestdagenblok() + "<footer>",
+        "</footer>": " " + CONTACT + "</footer>",
     }
     for sleutel, waarde in vervangingen.items():
         html = html.replace(sleutel, waarde)
