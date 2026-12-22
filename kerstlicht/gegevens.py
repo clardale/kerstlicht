@@ -355,7 +355,7 @@ PAGINAS: dict[str, tuple[str, str, str, str, str]] = {
         "Een boom met 200 ledlampjes zit rond de 8 watt. Laat hem niet de hele nacht aan: een timer scheelt de helft.",
     ),
     "opblaasfiguur": (
-        "Wat kost een opblaasbare kerstman aan stroom? Ventilator draait de hele dag",
+        "Wat kost een opblaasbare kerstman aan stroom per dag?",
         "Wat kost een opblaasbare kerstman of sneeuwpop aan stroom?",
         "Een opblaasfiguur gebruikt veel meer stroom dan lampjes, omdat de ventilator blijft blazen. Reken uit wat jouw figuur kost per kerst.",
         "opblaasfiguur",
@@ -446,7 +446,7 @@ PAGINAS: dict[str, tuple[str, str, str, str, str]] = {
         "Vul het aantal bollen in dat je neerzet. Op een zonnepaneeltje kost het niets, aan een stekker een paar cent per bol per kerst.",
     ),
     "led-neon-kerst": (
-        "Wat kost een led-neonbord met kersttekst aan stroom? Per dag en per kerst",
+        "Wat kost een led-neonbord met kersttekst aan stroom?",
         "Wat kost een led-neonbord voor kerst aan stroom?",
         "Een led-neonbord of neonslang met kersttekst ziet er mooi uit, maar trekt meer dan een lichtsnoer. Reken uit wat het per dag en per kerst kost.",
         "ledneon",
@@ -460,7 +460,7 @@ PAGINAS: dict[str, tuple[str, str, str, str, str]] = {
         "Vul het aantal figuren in dat je neerzet. Een timer of schemerschakelaar voorkomt dat ze de hele nacht branden.",
     ),
     "kerstverlichting-balkon": (
-        "Wat kost kerstverlichting op het balkon aan stroom? Per dag en per kerst",
+        "Wat kost kerstverlichting op het balkon aan stroom?",
         "Wat kost kerstverlichting op je balkon aan stroom?",
         "Een lichtslang langs de balustrade of een snoer om de plantenbak: reken uit wat je balkon per dag en per kerst aan stroom kost.",
         "lichtslang",
@@ -579,14 +579,14 @@ PAGINAS: dict[str, tuple[str, str, str, str, str]] = {
         "Vul het aantal kettingen in. Op batterij kost het geen stroom, maar wel batterijen.",
     ),
     "kerstverlichting-veranda": (
-        "Wat kost kerstverlichting op de veranda of onder het terrasdak aan stroom?",
+        "Wat kost kerstverlichting op de veranda aan stroom?",
         "Wat kost kerstverlichting op de veranda?",
         "Onder een veranda brandt het licht vaak elke avond, ook als je er zit. Reken uit wat het per avond en per kerst kost.",
         "veranda",
         "Vul het aantal snoeren in. Zit je er elke avond, reken dan met 5 tot 6 uur.",
     ),
     "kerstverlichting-voortuin-heg": (
-        "Wat kost een lichtsnoer door de heg of struiken in de voortuin aan stroom?",
+        "Lichtsnoer in de heg of voortuin: wat kost het aan stroom?",
         "Wat kost een lichtsnoer door de heg in de voortuin?",
         "Een snoer door de voortuinheg is vanaf de straat te zien. Reken uit wat het per avond en per kerst kost.",
         "voortuinheg",

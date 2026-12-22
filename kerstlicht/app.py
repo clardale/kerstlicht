@@ -8,12 +8,13 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import PlainTextResponse, Response
+from fastapi.responses import FileResponse, PlainTextResponse, Response
 
 from kerstlicht.gegevens import PAGINAS, SOORTEN
 from kerstlicht.seizoensblok import blok as feestdagenblok
 
 from kerstlicht import feed, foutmelding, zonsondergang
+from kerstlicht.zoekkop import ZoekKop
 
 foutmelding.start()
 
@@ -182,6 +183,15 @@ def maak_app() -> FastAPI:
     def robots() -> PlainTextResponse:
         return PlainTextResponse(
             f"User-agent: *\nAllow: /\nSitemap: {ADRES}/sitemap.xml\n"
+        )
+
+    @app.get("/kaart.png")
+    def kaart() -> FileResponse:
+        """De afbeelding bij een gedeelde link (WhatsApp, iMessage)."""
+        return FileResponse(
+            Path(__file__).parent / "static" / "kaart.png",
+            media_type="image/png",
+            headers={"Cache-Control": "public, max-age=86400"},
         )
 
     @app.get("/sitemap.xml")
@@ -528,4 +538,5 @@ def maak_app() -> FastAPI:
         if methoden and "GET" in methoden:
             methoden.add("HEAD")
 
+    app.add_middleware(ZoekKop, sitenaam="Kerstlicht", beeld="/kaart.png")
     return app
