@@ -74,7 +74,7 @@ function teken(){
  document.getElementById("tot").textContent=eur(k);
  document.getElementById("sub").textContent=kwh(v)+" in december";
  var l="<li>Je panelen leveren in december ongeveer <b>"+kwh(op)+"</b>; je kerstlicht gebruikt <b>"+kwh(v)+"</b>.</li>";
- if(v>0){var nodig=Math.ceil(v/(g("wp",400)/1000*18));l+="<li>De panelen wekken dit verbruik op in <b>"+(op>0?(v/op*31).toFixed(1).replace(".",",")+" dagen</b> van de maand.":"nooit</b>.")+"</li><li>Om alleen het kerstlicht in december op te wekken heb je ongeveer <b>"+nodig+" paneel"+(nodig==1?"":"en")+"</b> nodig.</li>"}
+ if(v>0){var nodig=Math.ceil(v/(g("wp",400)/1000*18));l+="<li>De panelen wekken dit verbruik op in <b>"+(op>0?(v/op*31).toFixed(1).replace(".",",")+" dagen</b> van de maand.":"nooit</b>.")+"</li>"+(isFinite(nodig)?"<li>Om alleen het kerstlicht in december op te wekken heb je ongeveer <b>"+nodig+" paneel"+(nodig==1?"":"en")+"</b> nodig.</li>":"")}
  document.getElementById("lijst").innerHTML=l;
 }
 document.querySelectorAll("input").forEach(function(i){i.addEventListener("input",teken)});teken();
