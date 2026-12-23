@@ -14,6 +14,8 @@ from collections.abc import Mapping
 from html import escape, unescape
 from urllib.parse import urlsplit
 
+from kerstlicht.getalveld import DUIZENDPUNT
+
 MAX_BESCHRIJVING = 160
 MIN_BESCHRIJVING = 70
 
@@ -135,6 +137,8 @@ def verrijk(
         h1 = re.search(r"<h1[^>]*>(.*?)</h1>", rest, re.S)
         naam = (_tekst(h1[1]) if h1 else "") or titeltekst
         erbij += _kruimels(basis, pad, naam, tussen or {}, sitenaam)
+    if 'type="number"' in rest or "type=number" in rest:
+        erbij += f"<script>{DUIZENDPUNT}</script>\n"
     return f"{kop}{erbij}</head>{rest}"
 
 
